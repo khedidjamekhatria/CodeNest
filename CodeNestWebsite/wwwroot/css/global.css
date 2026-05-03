@@ -1,0 +1,354 @@
+/* ============================================
+   CodeNest – Global Design System
+   Brand Colors: Purple #6c3fc5 / Violet #9b59b6
+   ============================================ */
+
+/* Google Fonts already loaded in App.razor */
+
+/* ============================================
+   CSS Custom Properties (Design Tokens)
+   ============================================ */
+:root {
+    /* Brand */
+    --accent-primary: #6c3fc5;
+    --accent-secondary: #9b59b6;
+    --accent-tertiary: #3498db;
+    --accent-primary-10: rgba(108, 63, 197, 0.1);
+    --accent-shadow: rgba(108, 63, 197, 0.35);
+    --gradient-primary: linear-gradient(135deg, #6c3fc5, #9b59b6);
+    --gradient-hero: linear-gradient(135deg, #6c3fc5 0%, #9b59b6 50%, #3498db 100%);
+
+    /* Typography */
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Cairo', 'Outfit', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+}
+
+/* ============================================
+   Light Theme (Default)
+   ============================================ */
+.theme-light {
+    --bg-primary: #fafafa;
+    --bg-secondary: #f3f0f9;
+    --surface-color: #f0ecf8;
+    --card-bg: #ffffff;
+    --footer-bg: #f3f0f9;
+
+    --text-primary: #1a0e30;
+    --text-secondary: #3d2870;
+    --text-muted: #7a6999;
+
+    --border-color: #e2d9f3;
+    --shadow-color: rgba(108, 63, 197, 0.12);
+
+    color-scheme: light;
+}
+
+/* ============================================
+   Dark Theme
+   ============================================ */
+.theme-dark {
+    --bg-primary: #0e0a1a;
+    --bg-secondary: #131020;
+    --surface-color: #1e1830;
+    --card-bg: #1a1528;
+    --footer-bg: #0c0916;
+
+    --text-primary: #f0ecff;
+    --text-secondary: #c4b8e8;
+    --text-muted: #8877bb;
+
+    --border-color: #2e2450;
+    --shadow-color: rgba(0, 0, 0, 0.4);
+
+    color-scheme: dark;
+}
+
+/* ============================================
+   Reset & Base
+   ============================================ */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* RTL support */
+[dir="rtl"] {
+    font-family: 'Cairo', sans-serif;
+}
+
+/* ============================================
+   Typography
+   ============================================ */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.2s ease;
+}
+
+button, input, textarea, select {
+    font-family: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ============================================
+   Layout Utilities
+   ============================================ */
+.section {
+    padding: 6rem 1.5rem;
+}
+
+.section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.section-label {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: 0 8px 20px var(--accent-shadow);
+}
+
+.section-label .material-icons-round {
+    font-size: 1.4rem;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: clamp(1.75rem, 5vw, 2.75rem);
+    color: var(--text-primary);
+    letter-spacing: -1px;
+}
+
+.section-subtitle {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.7;
+}
+
+.section-line {
+    width: 60px;
+    height: 3px;
+    background: var(--gradient-primary);
+    border-radius: 3px;
+    margin-top: 0.25rem;
+}
+
+/* ============================================
+   Scrollbar
+   ============================================ */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-primary);
+}
+
+/* ============================================
+   Selection
+   ============================================ */
+::selection {
+    background: var(--accent-primary);
+    color: #fff;
+}
+
+/* ============================================
+   Material Icons sizing fix
+   ============================================ */
+.material-icons-round {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    user-select: none;
+}
+
+/* ============================================
+   Blazor error UI
+   ============================================ */
+#blazor-error-ui {
+    background: #6c3fc5;
+    bottom: 0;
+    box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.25);
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    color: white;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+}
+
+#blazor-error-ui .dismiss {
+    cursor: pointer;
+    position: absolute;
+    right: 0.75rem;
+    top: 0.5rem;
+    color: rgba(255,255,255,0.7);
+}
+
+/* ============================================
+   Loading animation (initial page load)
+   ============================================ */
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    background: var(--bg-primary);
+}
+
+.loading-logo {
+    animation: loadPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes loadPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.95); }
+}
+
+.loading-spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--accent-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   Reveal animations (scroll-based)
+   ============================================ */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: revealUp 0.6s ease forwards;
+}
+
+@keyframes revealUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.8s ease both;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   Utility classes
+   ============================================ */
+.text-accent {
+    color: var(--accent-primary);
+}
+
+.text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip: rect(0, 0, 0, 0);
+    overflow: hidden;
+}
+
+/* ============================================
+   Navbar padding offset for fixed nav
+   ============================================ */
+.main-content > section:first-child {
+    padding-top: calc(70px + 4rem);
+}
+
+/* ============================================
+   Mobile global adjustments
+   ============================================ */
+@media (max-width: 768px) {
+    .section {
+        padding: 4rem 1rem;
+    }
+
+    .section-title {
+        font-size: 1.75rem;
+    }
+}

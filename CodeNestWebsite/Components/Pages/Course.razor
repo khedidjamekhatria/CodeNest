@@ -1,0 +1,320 @@
+@page "/course/{CourseName}"
+@rendermode InteractiveServer
+@using CodeNest
+@inject NavigationManager Nav
+@inject AppState AppState
+@inject LanguageService Lang
+@inject IJSRuntime JS
+@implements IDisposable
+
+<PageTitle>@(_currentCourseTitle) - CodeNest</PageTitle>
+
+<div class="course-page">
+    <div class="course-nav">
+        <button class="back-btn" @onclick='() => Nav.NavigateTo("/#videos")'>
+            <span class="material-icons-round">arrow_back</span>
+            @Lang.Get("courses.back")
+        </button>
+        <h1>@_currentCourseTitle</h1>
+    </div>
+
+    @if (_courseVideos.Any())
+    {
+        <div class="playlist-container">
+            <div class="playlist-sidebar">
+                <div class="playlist-header">
+                    <h3>@_currentCourseTitle</h3>
+                    <span class="playlist-count">@_courseVideos.Count @Lang.Get("course.videos")</span>
+                </div>
+                <div class="playlist-items">
+                    @foreach (var video in _courseVideos)
+                    {
+                        <div class="playlist-item @(_currentVideoId == video.Id ? "active" : "")"
+                             @onclick="() => SelectVideo(video.Id)">
+                            <img src="/@video.Thumbnail" alt="Video Thumbnail" class="playlist-item-thumbnail" />
+                            <div class="playlist-item-number">@(_courseVideos.IndexOf(video) + 1)</div>
+                            <div class="playlist-item-info">
+                                <span class="playlist-item-title">@video.Title</span>
+                                <span class="playlist-item-duration">@video.Duration</span>
+                            </div>
+                            <span class="material-icons-round playlist-item-playing">@(_currentVideoId == video.Id ? "play_arrow" : "play_circle_outline")</span>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="playlist-player">
+                @{
+                    var currentVideo = _courseVideos.FirstOrDefault(v => v.Id == _currentVideoId);
+                }
+                @if (currentVideo != null)
+                {
+                    <div class="video-wrapper">
+                        <video data-id="@currentVideo.Id" controls preload="auto" playsinline id="course-video-player" key="@_videoKey"
+                            style="width:100%; aspect-ratio:16/9; background:#000;">
+                            <source src="@($"/courses/{CourseName.ToLower()}/{currentVideo.FileName}")" type="video/mp4" />
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">@currentVideo.Title</h3>
+                        <button class="comments-toggle @(_openComments ? "active" : "")"
+                                @onclick="() => _openComments = !_openComments">
+                            <span class="material-icons-round">chat_bubble_outline</span>
+                            @Lang.Get("comments.title") (@GetCommentCount(currentVideo.Id))
+                            <span class="material-icons-round toggle-arrow">@(_openComments ? "expand_less" : "expand_more")</span>
+                        </button>
+                        @if (_openComments)
+                        {
+                            <div class="comments-panel">
+                                <div class="comments-list">
+                                    @foreach (var comment in GetComments(currentVideo.Id))
+                                    {
+                                        <div class="comment-item">
+                                            <div class="comment-avatar">
+                                                <span class="material-icons-round">person</span>
+                                            </div>
+                                            <div class="comment-content">
+                                                <div class="comment-header">
+                                                    <span class="comment-author">@comment.Author</span>
+                                                    <span class="comment-date">@comment.Date</span>
+                                                    @if (_editingCommentId == $"{currentVideo.Id}-{comment.Id}")
+                                                    {
+                                                        <button class="comment-action-btn" @onclick="() => SaveEdit(currentVideo.Id, comment.Id)">
+                                                            <span class="material-icons-round">check</span>
+                                                        </button>
+                                                        <button class="comment-action-btn" @onclick="() => CancelEdit()">
+                                                            <span class="material-icons-round">close</span>
+                                                        </button>
+                                                    }
+                                                    else
+                                                    {
+                                                        <button class="comment-action-btn" @onclick="() => StartEdit(comment)">
+                                                            <span class="material-icons-round">edit</span>
+                                                        </button>
+                                                        <button class="comment-action-btn delete" @onclick="() => DeleteComment(currentVideo.Id, comment.Id)">
+                                                            <span class="material-icons-round">delete</span>
+                                                        </button>
+                                                    }
+                                                </div>
+                                                @if (_editingCommentId == $"{currentVideo.Id}-{comment.Id}")
+                                                {
+                                                    <input type="text" class="comment-edit-field" @bind="_editText" />
+                                                }
+                                                else
+                                                {
+                                                    <p class="comment-text">@comment.Text</p>
+                                                }
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (!GetComments(currentVideo.Id).Any())
+                                    {
+                                        <p class="no-comments">@Lang.Get("comments.nocomments")</p>
+                                    }
+                                </div>
+                                <div class="comment-input-row">
+                                    <input type="text"
+                                           class="comment-field"
+                                           placeholder="@Lang.Get("comments.placeholder")"
+                                           @bind="_newComment" />
+                                    <button class="comment-submit" @onclick="() => AddComment(currentVideo.Id)">
+                                        <span class="material-icons-round">send</span>
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="no-course">
+            <span class="material-icons-round">video_library</span>
+            <p>@Lang.Get("courses.comingsoon")</p>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public string CourseName { get; set; } = "";
+
+    private class CourseVideo(string id, string fileName, string title, string duration, string thumbnail)
+    {
+        public string Id { get; } = id;
+        public string FileName { get; } = fileName;
+        public string Title { get; } = title;
+        public string Duration { get; } = duration;
+        public string Thumbnail { get; } = thumbnail;
+    }
+
+    private class Comment(string id, string author, string text, string date)
+    {
+        public string Id { get; } = id;
+        public string Author { get; } = author;
+        public string Text { get; } = text;
+        public string Date { get; } = date;
+    }
+
+    private List<CourseVideo> _courseVideos = new();
+    private string _currentVideoId = "";
+    private bool _openComments = false;
+    private string _newComment = "";
+    private string? _editingCommentId = null;
+    private string _editText = "";
+    private Dictionary<string, List<Comment>> _comments = new();
+    private string _currentCourseTitle = "";
+    private string _videoKey = "";
+
+    private readonly Dictionary<string, List<CourseVideo>> _courseData = new()
+    {
+        ["html"] = new List<CourseVideo>
+        {
+            new("h1", "01-What_is_html.mp4", "What is HTML?", "4:30", "coursescover/html/h1.png"),
+            new("h2", "02-first_Web_Page.mp4", "Create Your First Web Page", "6:15", "coursescover/html/h2.png")
+        }
+    };
+
+    private readonly Dictionary<string, string> _courseTitles = new()
+    {
+        ["html"] = "HTML Course"
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        AppState.OnChange += OnStateChange;
+        LoadCourse();
+        await LoadCommentsFromStorage();
+    }
+
+    private void LoadCourse()
+    {
+        var courseKey = CourseName.ToLower();
+        if (_courseData.TryGetValue(courseKey, out var videos))
+        {
+            _courseVideos = videos;
+            _currentVideoId = videos.FirstOrDefault()?.Id ?? "";
+        }
+        _currentCourseTitle = _courseTitles.TryGetValue(courseKey, out var title) ? title : CourseName;
+        _videoKey = Guid.NewGuid().ToString();
+    }
+
+    private async Task LoadCommentsFromStorage()
+    {
+        try
+        {
+            var key = $"course_comments_{CourseName.ToLower()}";
+            var json = await JS.InvokeAsync<string>("localStorage.getItem", key);
+            if (!string.IsNullOrEmpty(json))
+            {
+                var data = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, List<Comment>>>(json);
+                if (data != null)
+                {
+                    _comments = data;
+                    return;
+                }
+            }
+        }
+        catch { }
+
+        _comments = new Dictionary<string, List<Comment>>();
+    }
+
+    private async Task SaveCommentsToStorage()
+    {
+        try
+        {
+            var key = $"course_comments_{CourseName.ToLower()}";
+            var json = System.Text.Json.JsonSerializer.Serialize(_comments);
+            await JS.InvokeVoidAsync("localStorage.setItem", key, json);
+        }
+        catch { }
+    }
+
+    private async Task SelectVideo(string videoId)
+    {
+        var newVideo = _courseVideos.FirstOrDefault(v => v.Id == videoId);
+        if (newVideo != null)
+        {
+            _currentVideoId = videoId;
+            _openComments = false;
+            _videoKey = Guid.NewGuid().ToString();
+        }
+    }
+
+    private List<Comment> GetComments(string videoId)
+    {
+        return _comments.ContainsKey(videoId) ? _comments[videoId] : new List<Comment>();
+    }
+
+    private int GetCommentCount(string videoId)
+    {
+        return GetComments(videoId).Count;
+    }
+
+    private async Task AddComment(string videoId)
+    {
+        if (string.IsNullOrWhiteSpace(_newComment)) return;
+
+        if (!_comments.ContainsKey(videoId))
+            _comments[videoId] = new List<Comment>();
+
+        var newId = Guid.NewGuid().ToString();
+        _comments[videoId].Insert(0, new Comment(newId, "Guest", _newComment, DateTime.Now.ToString("MMM dd")));
+
+        _newComment = "";
+        await SaveCommentsToStorage();
+        StateHasChanged();
+    }
+
+    private void StartEdit(Comment comment)
+    {
+        _editingCommentId = comment.Id;
+        _editText = comment.Text;
+    }
+
+    private async Task SaveEdit(string videoId, string commentId)
+    {
+        if (string.IsNullOrWhiteSpace(_editText)) return;
+
+        if (_comments.ContainsKey(videoId))
+        {
+            var comment = _comments[videoId].FirstOrDefault(c => c.Id == commentId);
+            if (comment != null)
+            {
+                var index = _comments[videoId].IndexOf(comment);
+                _comments[videoId][index] = new Comment(commentId, comment.Author, _editText, comment.Date);
+                await SaveCommentsToStorage();
+            }
+        }
+
+        _editingCommentId = null;
+        _editText = "";
+        StateHasChanged();
+    }
+
+    private void CancelEdit()
+    {
+        _editingCommentId = null;
+        _editText = "";
+    }
+
+    private async Task DeleteComment(string videoId, string commentId)
+    {
+        if (_comments.ContainsKey(videoId))
+        {
+            _comments[videoId].RemoveAll(c => c.Id == commentId);
+            await SaveCommentsToStorage();
+            StateHasChanged();
+        }
+    }
+
+    private void OnStateChange() => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        AppState.OnChange -= OnStateChange;
+    }
+}

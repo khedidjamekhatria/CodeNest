@@ -1,0 +1,4 @@
+obj/
+bin/
+wwwroot/videos/
+*.mp4

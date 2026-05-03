@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\css\About.css" />
+    <None Include="wwwroot\css\Contact.css" />
+    <None Include="wwwroot\css\Experience.css" />
+    <None Include="wwwroot\css\Footer.css" />
+    <None Include="wwwroot\css\Home.css" />
+    <None Include="wwwroot\css\Navbar..css" />
+    <None Include="wwwroot\css\ScrollToTop.css" />
+    <None Include="wwwroot\css\VideosAndCourses.css" />
+  </ItemGroup>
+
+</Project>

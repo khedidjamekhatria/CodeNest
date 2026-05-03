@@ -1,0 +1,88 @@
+@using CodeNest
+@inject AppState AppState
+@inject LanguageService Lang
+@implements IDisposable
+
+<div class="comment-box">
+    <!-- Input form -->
+    <div class="comment-form">
+        <input class="comment-input name-input"
+               placeholder="@Lang.Get("comments.name")"
+               @bind="_newName"
+               maxlength="60" />
+        <textarea class="comment-input msg-input"
+                  placeholder="@Lang.Get("comments.placeholder")"
+                  @bind="_newText"
+                  rows="2"
+                  maxlength="500"></textarea>
+        <button class="comment-submit" @onclick="AddComment"
+                disabled="@(string.IsNullOrWhiteSpace(_newText) || string.IsNullOrWhiteSpace(_newName))">
+            <span class="material-icons-round">send</span>
+            @Lang.Get("comments.submit")
+        </button>
+    </div>
+
+    <!-- Comments list -->
+    <div class="comments-list">
+        @if (_comments.Count == 0)
+        {
+            <p class="no-comments">@Lang.Get("comments.nocomments")</p>
+        }
+        else
+        {
+            @foreach (var c in _comments.AsEnumerable().Reverse())
+            {
+                <div class="comment-item">
+                    <div class="comment-avatar">
+                        @c.Name[0].ToString().ToUpper()
+                    </div>
+                    <div class="comment-content">
+                        <div class="comment-header">
+                            <span class="comment-name">@c.Name</span>
+                            <span class="comment-date">@c.Date.ToString("dd/MM/yyyy HH:mm")</span>
+                        </div>
+                        <p class="comment-text">@c.Text</p>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter] public string ItemId { get; set; } = "";
+
+    private string _newName = "";
+    private string _newText = "";
+
+    // In-memory comment store (static so persists during session)
+    private static Dictionary<string, List<CommentModel>> _store = new();
+
+    private List<CommentModel> _comments => _store.TryGetValue(ItemId, out var list) ? list : new();
+
+    private void AddComment()
+    {
+        if (string.IsNullOrWhiteSpace(_newText) || string.IsNullOrWhiteSpace(_newName)) return;
+
+        if (!_store.ContainsKey(ItemId))
+            _store[ItemId] = new();
+
+        _store[ItemId].Add(new CommentModel(_newName.Trim(), _newText.Trim(), DateTime.Now));
+        _newText = "";
+        _newName = "";
+    }
+
+    protected override void OnInitialized()
+    {
+        AppState.OnChange += OnStateChange;
+    }
+
+    private void OnStateChange() => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        AppState.OnChange -= OnStateChange;
+    }
+
+    private record CommentModel(string Name, string Text, DateTime Date);
+}

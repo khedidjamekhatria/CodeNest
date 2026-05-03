@@ -1,0 +1,25 @@
+# Build results
+[Dd]ebug/
+[Rr]elease/
+[Ll]ogs/
+[Oo]bj/
+[Bb]in/
+
+# .NET
+*.user
+*.suo
+*.cache
+*.log
+
+# IDE
+.vs/
+.idea/
+*.swp
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Video files (hosted on YouTube)
+wwwroot/videos/*.mp4
+wwwroot/courses/html/*.mp4

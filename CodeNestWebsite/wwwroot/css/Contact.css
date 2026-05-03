@@ -1,0 +1,77 @@
+.contact-section {
+    background: var(--bg-primary);
+}
+
+.contact-social {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2.5rem;
+}
+
+.social-contact-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1.5rem;
+    border-radius: 14px;
+    text-decoration: none;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #fff;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.social-contact-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+.social-contact-btn.facebook {
+    background: linear-gradient(135deg, #1877f2, #0d5dc7);
+}
+
+.social-contact-btn.instagram {
+    background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+
+.social-contact-btn.telegram {
+    background: linear-gradient(135deg, #229ed9, #0088cc);
+}
+
+.social-contact-btn.email {
+    background: linear-gradient(135deg, #6c3fc5, #9b59b6);
+}
+
+.social-contact-btn .material-icons-round {
+    font-size: 1.3rem;
+}
+
+.email-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    color: var(--text-secondary);
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.email-link:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+.email-link .material-icons-round {
+    font-size: 1.2rem;
+    color: var(--accent-primary);
+}

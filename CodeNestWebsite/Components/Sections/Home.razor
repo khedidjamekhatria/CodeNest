@@ -1,0 +1,64 @@
+@using CodeNest
+@inject AppState AppState
+@inject LanguageService Lang
+@inject IJSRuntime JS
+@implements IDisposable
+
+<section id="home" class="home-section">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="home-container">
+        <div class="home-badge reveal">
+            <span class="material-icons-round badge-icon">auto_awesome</span>
+            <span>@Lang.Get("hero.greeting") CodeNest</span>
+        </div>
+
+        <h1 class="home-headline reveal" style="animation-delay: 0.1s">
+            Code<span class="gradient-text">Nest</span>
+        </h1>
+
+        <p class="home-tagline reveal" style="animation-delay: 0.2s">
+            <span class="mono-text">@Lang.Get("hero.tagline")</span>
+        </p>
+
+        <p class="home-subtitle reveal" style="animation-delay: 0.3s">
+            @Lang.Get("hero.subtitle")
+        </p>
+
+        <div class="home-cta reveal" style="animation-delay: 0.4s">
+            <button class="btn btn-primary" @onclick='() => ScrollTo("videos")'>
+                <span class="material-icons-round">explore</span>
+                @Lang.Get("hero.explore")
+            </button>
+            <button class="btn btn-outline" @onclick='() => ScrollTo("contact")'>
+                <span class="material-icons-round">mail</span>
+                @Lang.Get("hero.contact")
+            </button>
+        </div>
+
+        <div class="scroll-indicator reveal" style="animation-delay: 0.6s">
+            <div class="scroll-line"></div>
+            <span class="material-icons-round scroll-arrow">keyboard_arrow_down</span>
+        </div>
+    </div>
+</section>
+
+@code {
+    protected override void OnInitialized()
+    {
+        AppState.OnChange += OnStateChange;
+    }
+
+    private void OnStateChange() => InvokeAsync(StateHasChanged);
+
+    private void ScrollTo(string id)
+    {
+        JS.InvokeVoidAsync("scrollToSection", id);
+    }
+
+    public void Dispose()
+    {
+        AppState.OnChange -= OnStateChange;
+    }
+}

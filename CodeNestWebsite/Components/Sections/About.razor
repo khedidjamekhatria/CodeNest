@@ -1,0 +1,81 @@
+@using CodeNest
+@inject AppState AppState
+@inject LanguageService Lang
+@implements IDisposable
+
+<section id="about" class="about-section section">
+    <div class="section-container">
+        <!-- Section Header -->
+        <div class="section-header">
+            <span class="section-label">
+                <span class="material-icons-round">info</span>
+            </span>
+            <h2 class="section-title">@Lang.Get("about.title")</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="about-grid">
+            <!-- What is CodeNest -->
+            <div class="about-card reveal">
+                <div class="about-card-icon">
+                    <span class="material-icons-round">hub</span>
+                </div>
+                <h3 class="about-card-title">@Lang.Get("about.what.title")</h3>
+                <p class="about-card-desc">@Lang.Get("about.what.desc")</p>
+            </div>
+
+            <!-- Why the name -->
+            <div class="about-card reveal" style="animation-delay: 0.15s">
+                <div class="about-card-icon secondary">
+                    <span class="material-icons-round">nest_eco_leaf</span>
+                </div>
+                <h3 class="about-card-title">@Lang.Get("about.why.title")</h3>
+                <p class="about-card-desc">@Lang.Get("about.why.desc")</p>
+            </div>
+
+            <!-- Mission -->
+            <div class="about-card reveal wide" style="animation-delay: 0.3s">
+                <div class="about-card-icon tertiary">
+                    <span class="material-icons-round">flag</span>
+                </div>
+                <h3 class="about-card-title">@Lang.Get("about.mission.title")</h3>
+                <p class="about-card-desc">@Lang.Get("about.mission.desc")</p>
+
+                <div class="mission-goals">
+                    @foreach (var goal in _goals)
+                    {
+                        <div class="goal-item">
+                            <span class="material-icons-round goal-icon">check_circle</span>
+                            <span>@(AppState.CurrentLanguage == "ar" ? goal.Ar : AppState.CurrentLanguage == "fr" ? goal.Fr : goal.En)</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@code {
+    private record GoalItem(string En, string Ar, string Fr);
+
+    private List<GoalItem> _goals = new()
+    {
+        new("Help beginners learn web development correctly", "مساعدة المبتدئين على تعلم تطوير الويب بشكل صحيح", "Aider les débutants à apprendre le développement web correctement"),
+        new("Learn together with the audience", "التعلم مع الجمهور", "Apprendre ensemble avec le public"),
+        new("Build strong foundations in programming", "بناء أساسيات قوية في البرمجة", "Construire des bases solides en programmation"),
+        new("Practical learning through real projects", "التعلم العملي من خلال مشاريع حقيقية", "Apprentissage pratique à travers des projets réels"),
+    };
+
+    protected override void OnInitialized()
+    {
+        AppState.OnChange += OnStateChange;
+    }
+
+    private void OnStateChange() => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        AppState.OnChange -= OnStateChange;
+    }
+}

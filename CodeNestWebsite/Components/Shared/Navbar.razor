@@ -1,0 +1,126 @@
+@using CodeNest
+@inject AppState AppState
+@inject LanguageService Lang
+@implements IDisposable
+@rendermode InteractiveServer
+
+<nav class="navbar @(_menuOpen ? "menu-open" : "")">
+    <div class="navbar-container">
+
+        <!-- Logo -->
+        <a href="/" class="navbar-logo" @onclick='() => ScrollTo("home")'>
+            <img src="images/Logo.jpg" alt="CodeNest Logo" class="logo-img" />
+            <span class="logo-text">Code<span class="accent">Nest</span></span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="navbar-links @(AppState.IsRTL ? "rtl" : "")">
+            <a href="#home" class="nav-link @(_activeSection == "home" ? "active" : "")" @onclick='() => { ScrollTo("home"); _activeSection = "home"; }'>@Lang.Get("nav.home")</a>
+            <a href="#about" class="nav-link @(_activeSection == "about" ? "active" : "")" @onclick='() => { ScrollTo("about"); _activeSection = "about"; }'>@Lang.Get("nav.about")</a>
+            <a href="#experience" class="nav-link @(_activeSection == "experience" ? "active" : "")" @onclick='() => { ScrollTo("experience"); _activeSection = "experience"; }'>@Lang.Get("nav.experience")</a>
+            <a href="#videos" class="nav-link @(_activeSection == "videos" ? "active" : "")" @onclick='() => { ScrollTo("videos"); _activeSection = "videos"; }'>@Lang.Get("nav.videos")</a>
+            <a href="#contact" class="nav-link @(_activeSection == "contact" ? "active" : "")" @onclick='() => { ScrollTo("contact"); _activeSection = "contact"; }'>@Lang.Get("nav.contact")</a>
+        </div>
+
+        <!-- Controls -->
+        <div class="navbar-controls">
+            <!-- Language Switcher -->
+            <div class="lang-switcher">
+                @foreach (var lang in _languages)
+                {
+                    <button class="lang-btn @(AppState.CurrentLanguage == lang.Code ? "active" : "")"
+                            @onclick="() => SetLanguage(lang.Code)"
+                            title="@lang.Label">
+                        @lang.Code.ToUpper()
+                    </button>
+                }
+            </div>
+
+            <!-- Dark Mode Toggle -->
+            <button class="theme-toggle" @onclick="ToggleTheme" title="Toggle theme">
+                <span class="material-icons-round">
+                    @(AppState.IsDarkMode ? "light_mode" : "dark_mode")
+                </span>
+            </button>
+
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" @onclick="ToggleMenu">
+                <span class="material-icons-round">@(_menuOpen ? "close" : "menu")</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu @(_menuOpen ? "open" : "") @(AppState.IsRTL ? "rtl" : "")">
+        <a href="#home" class="mobile-nav-link @(_activeSection == "home" ? "active" : "")" @onclick='() => { ScrollTo("home"); _activeSection = "home"; _menuOpen = false; }'>@Lang.Get("nav.home")</a>
+        <a href="#about" class="mobile-nav-link @(_activeSection == "about" ? "active" : "")" @onclick='() => { ScrollTo("about"); _activeSection = "about"; _menuOpen = false; }'>@Lang.Get("nav.about")</a>
+        <a href="#experience" class="mobile-nav-link @(_activeSection == "experience" ? "active" : "")" @onclick='() => { ScrollTo("experience"); _activeSection = "experience"; _menuOpen = false; }'>@Lang.Get("nav.experience")</a>
+        <a href="#videos" class="mobile-nav-link @(_activeSection == "videos" ? "active" : "")" @onclick='() => { ScrollTo("videos"); _activeSection = "videos"; _menuOpen = false; }'>@Lang.Get("nav.videos")</a>
+        <a href="#contact" class="mobile-nav-link @(_activeSection == "contact" ? "active" : "")" @onclick='() => { ScrollTo("contact"); _activeSection = "contact"; _menuOpen = false; }'>@Lang.Get("nav.contact")</a>
+    </div>
+</nav>
+
+@code {
+    [Inject] private IJSRuntime JS { get; set; } = default!;
+
+    private bool _menuOpen = false;
+    private string _activeSection = "home";
+
+    private List<(string Code, string Label)> _languages = new()
+    {
+        ("ar", "العربية"),
+        ("en", "English"),
+        ("fr", "Français")
+    };
+
+    protected override void OnInitialized()
+    {
+        AppState.OnChange += OnStateChange;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await RegisterScrollHandler();
+        }
+    }
+
+    private async Task RegisterScrollHandler()
+    {
+        await JS.InvokeVoidAsync("registerActiveSection", DotNetObjectReference.Create(this));
+    }
+
+    [JSInvokable]
+    public void SetActiveSection(string section)
+    {
+        _activeSection = section;
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void OnStateChange() => InvokeAsync(StateHasChanged);
+
+    private void ToggleMenu() => _menuOpen = !_menuOpen;
+
+    private void ToggleTheme()
+    {
+        AppState.IsDarkMode = !AppState.IsDarkMode;
+        JS.InvokeVoidAsync("saveTheme", AppState.IsDarkMode);
+    }
+
+    private void SetLanguage(string lang)
+    {
+        AppState.CurrentLanguage = lang;
+        JS.InvokeVoidAsync("saveLanguage", lang);
+    }
+
+    private void ScrollTo(string id)
+    {
+        JS.InvokeVoidAsync("scrollToSection", id);
+    }
+
+    public void Dispose()
+    {
+        AppState.OnChange -= OnStateChange;
+    }
+}

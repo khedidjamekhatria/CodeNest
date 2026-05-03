@@ -1,0 +1,158 @@
+@using CodeNest
+@inject AppState AppState
+@inject LanguageService Lang
+@implements IDisposable
+
+<section id="experience" class="experience-section section">
+    <div class="section-container">
+        <div class="section-header">
+            <span class="section-label">
+                <span class="material-icons-round">workspace_premium</span>
+            </span>
+            <h2 class="section-title">@Lang.Get("experience.title")</h2>
+            <p class="section-subtitle">@Lang.Get("experience.subtitle")</p>
+            <div class="section-line"></div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="exp-tabs">
+            @foreach (var cat in _categories)
+            {
+                <button class="exp-tab @(_activeCategory == cat.Id ? "active" : "")"
+                        @onclick="() => _activeCategory = cat.Id">
+                    <span class="material-icons-round">@cat.Icon</span>
+                    @(AppState.CurrentLanguage == "ar" ? cat.LabelAr : AppState.CurrentLanguage == "fr" ? cat.LabelFr : cat.LabelEn)
+                </button>
+            }
+        </div>
+
+        <!-- Skills Grid - Simplified (icons + names only) -->
+        <div class="skills-grid">
+            @foreach (var skill in _skills.Where(s => s.Category == _activeCategory))
+            {
+                <div class="skill-tag">
+                    <span class="skill-icon" style="background: @skill.Color + "20"; color: @skill.Color">
+                        <span class="material-icons-round">@skill.Icon</span>
+                    </span>
+                    <span class="skill-name">@skill.Name</span>
+                </div>
+            }
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline-section">
+            <h3 class="timeline-title">
+                <span class="material-icons-round">timeline</span>
+                @(AppState.CurrentLanguage == "ar" ? "المسيرة المهنية" : AppState.CurrentLanguage == "fr" ? "Parcours" : "Journey")
+            </h3>
+            <div class="timeline">
+                @foreach (var item in _timeline)
+                {
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">@item.Date</span>
+                            <h4 class="timeline-role">@(AppState.CurrentLanguage == "ar" ? item.RoleAr : AppState.CurrentLanguage == "fr" ? item.RoleFr : item.RoleEn)</h4>
+                            <p class="timeline-desc">@(AppState.CurrentLanguage == "ar" ? item.DescAr : AppState.CurrentLanguage == "fr" ? item.DescFr : item.DescEn)</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+@code {
+    private string _activeCategory = "frontend";
+
+    private record Category(string Id, string Icon, string LabelEn, string LabelAr, string LabelFr);
+    private record Skill(string Name, string Icon, string Color, int Percent, string Category,
+        string LevelEn, string LevelAr, string LevelFr);
+    private record TimelineItem(string Date, string RoleEn, string RoleAr, string RoleFr,
+        string DescEn, string DescAr, string DescFr);
+
+    private List<Category> _categories = new()
+    {
+        new("frontend", "desktop_windows", "Frontend", "الواجهة", "Frontend"),
+        new("backend", "dns", "Backend", "الخلفية", "Backend"),
+        new("tools", "build", "Tools & DevOps", "الأدوات", "Outils"),
+        new("soft", "psychology", "Soft Skills", "المهارات", "Compétences"),
+    };
+
+    private List<Skill> _skills = new()
+    {
+        // Frontend
+        new("Blazor / .NET", "web", "#6c3fc5", 90, "frontend", "Expert", "خبير", "Expert"),
+        new("HTML & CSS", "code", "#e34c26", 92, "frontend", "Expert", "خبير", "Expert"),
+        new("JavaScript", "javascript", "#f7df1e", 80, "frontend", "Advanced", "متقدم", "Avancé"),
+        // new("React", "hub", "#61dafb", 70, "frontend", "Intermediate", "متوسط", "Intermédiaire"),
+        new("Tailwind CSS", "palette", "#38bdf8", 78, "frontend", "Advanced", "متقدم", "Avancé"),
+        // new("Angular", "change_history", "#dd1b16", 60, "frontend", "Intermediate", "متوسط", "Intermédiaire"),
+
+        // Backend
+        new("C# / .NET Core", "terminal", "#512bd4", 92, "backend", "Expert", "خبير", "Expert"),
+        new("ASP.NET Core", "dns", "#6c3fc5", 88, "backend", "Expert", "خبير", "Expert"),
+        new("SQL Server", "storage", "#cc2927", 82, "backend", "Advanced", "متقدم", "Avancé"),
+        new("Entity Framework", "table_chart", "#512bd4", 85, "backend", "Advanced", "متقدم", "Avancé"),
+        // new("REST APIs", "api", "#25d366", 87, "backend", "Expert", "خبير", "Expert"),
+        // new("Python", "code", "#3776ab", 65, "backend", "Intermediate", "متوسط", "Intermédiaire"),
+
+        // Tools
+        new("Git & GitHub", "source", "#f05032", 90, "tools", "Expert", "خبير", "Expert"),
+        // new("Azure DevOps", "cloud", "#0078d4", 72, "tools", "Advanced", "متقدم", "Avancé"),
+        // new("Docker", "inventory_2", "#2496ed", 65, "tools", "Intermediate", "متوسط", "Intermédiaire"),
+        new("Visual Studio", "code_blocks", "#5c2d91", 95, "tools", "Expert", "خبير", "Expert"),
+
+        // Soft Skills
+        new("Problem Solving", "lightbulb", "#f39c12", 92, "soft", "Expert", "خبير", "Expert"),
+        new("Teaching & Mentoring", "school", "#27ae60", 95, "soft", "Expert", "خبير", "Expert"),
+        new("Team Collaboration", "groups", "#2980b9", 88, "soft", "Expert", "خبير", "Expert"),
+        new("Communication", "chat", "#8e44ad", 87, "soft", "Expert", "خبير", "Expert"),
+    };
+
+    private List<TimelineItem> _timeline = new()
+{
+    new("2024 – Present",
+        "Full Stack Developer – .NET",
+        "مطورة Full Stack – .NET",
+        "Développeuse Full Stack – .NET",
+        "Joined a team working with .NET and started building real-world applications.",
+        "انضممت إلى فريق يعمل بتقنية .NET وبدأت في تطوير تطبيقات حقيقية.",
+        "Rejoint une équipe .NET et commencé à développer des applications réelles."),
+
+    new("2023",
+        "Backend Developer – Java / Java EE",
+        "مطورة Backend – Java / Java EE",
+        "Développeuse Backend – Java / Java EE",
+        "Learned backend development with Java and built my first complete application.",
+        "تعلمت تطوير الـ Backend باستخدام Java وقمت ببناء أول تطبيق كامل.",
+        "Apprentissage du backend avec Java et création de ma première application complète."),
+
+    new("2022",
+        "Frontend Developer – Web",
+        "مطورة Frontend – ويب",
+        "Développeuse Frontend – Web",
+        "Built multiple websites using HTML, CSS, and JavaScript.",
+        "قمت ببناء عدة مواقع باستخدام HTML و CSS و JavaScript.",
+        "Création de plusieurs sites web avec HTML, CSS et JavaScript."),
+
+    new("2021",
+        "Started Learning Web Development",
+        "بداية تعلم تطوير الويب",
+        "Début en développement web",
+        "Started learning web development and the fundamentals of programming.",
+        "بدأت تعلم تطوير الويب وأساسيات البرمجة.",
+        "Début de l'apprentissage du développement web et des bases de la programmation.")
+};
+    protected override void OnInitialized()
+    {
+        AppState.OnChange += OnStateChange;
+    }
+
+    private void OnStateChange() => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        AppState.OnChange -= OnStateChange;
+    }
+}

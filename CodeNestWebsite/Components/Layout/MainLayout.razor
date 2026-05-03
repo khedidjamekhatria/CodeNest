@@ -1,0 +1,16 @@
+@using CodeNest
+@using CodeNestWebsite.Components.Shared
+@inherits LayoutComponentBase
+
+<div class="app-wrapper @(AppState?.IsDarkMode == true ? "dark" : "light") @(AppState?.IsRTL == true ? "rtl" : "ltr")">
+    <Navbar />
+    <main class="main-content">
+        @Body
+    </main>
+    <Footer />
+    <ScrollToTop />
+</div>
+
+@code {
+    [CascadingParameter] private AppState? AppState { get; set; }
+}

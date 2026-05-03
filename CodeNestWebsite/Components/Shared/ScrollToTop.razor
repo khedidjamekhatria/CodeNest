@@ -1,0 +1,46 @@
+@using CodeNest
+@inject IJSRuntime JS
+@inject LanguageService Lang
+@inject AppState AppState
+@implements IDisposable
+
+<button class="scroll-top-btn @(_visible ? "visible" : "")"
+        @onclick="ScrollToTopAction"
+        title="@Lang.Get("scroll.top")">
+    <span class="material-icons-round">keyboard_arrow_up</span>
+</button>
+
+@code {
+    private bool _visible = false;
+    private DotNetObjectReference<ScrollToTop>? _ref;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _ref = DotNetObjectReference.Create(this);
+            await JS.InvokeVoidAsync("registerScrollHandler", _ref);
+            AppState.OnChange += OnStateChange;
+        }
+    }
+
+    [JSInvokable]
+    public void SetVisible(bool visible)
+    {
+        _visible = visible;
+        InvokeAsync(StateHasChanged);
+    }
+
+    private async Task ScrollToTopAction()
+    {
+        await JS.InvokeVoidAsync("scrollToSection", "home");
+    }
+
+    private void OnStateChange() => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        _ref?.Dispose();
+        AppState.OnChange -= OnStateChange;
+    }
+}
