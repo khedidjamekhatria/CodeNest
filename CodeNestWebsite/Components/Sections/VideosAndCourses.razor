@@ -398,7 +398,7 @@
 
     private readonly List<CourseItem> _courses = new()
     {
-        new("course.html",       "course.html.desc",       "HTML", "#e34c26", "Started",   "html"),
+new("course.html", "course.html.desc", "HTML", "#e34c26", "Completed", "html"),
         new("course.css",        "course.css.desc",        "CSS",  "#264de4", "ComingSoon", "css"),
         new("course.javascript", "course.javascript.desc", "JS",   "#f59e0b", "ComingSoon", "javascript"),
     };
@@ -415,6 +415,23 @@
             new("h6", "hrFf-XzjWs8", "video.html.lesson6", "9:47",  "courses/html/videoscover/formating.png"),
             new("h7", "L0LTRJ6vwpk", "video.html.lesson7", "7:16",  "courses/html/videoscover/links.png"),
             new("h8", "XhbZ7M4-pKM", "video.html.lesson8", "7:24",  "courses/html/videoscover/images.png"),
+            new("h9",  "z2h5OLgXXSE",  "video.html.lesson9",  "3:38",  "https://img.youtube.com/vi/z2h5OLgXXSE/maxresdefault.jpg"),
+            new("h10", "7J0s67fk4KQ",  "video.html.lesson10", "9:21",  "https://img.youtube.com/vi/7J0s67fk4KQ/maxresdefault.jpg"),
+            new("h11", "WtkjomWZuX0",  "video.html.lesson11", "9:14",  "https://img.youtube.com/vi/WtkjomWZuX0/maxresdefault.jpg"),
+            new("h12", "U7wjeBItabI",  "video.html.lesson12", "5:44",  "https://img.youtube.com/vi/U7wjeBItabI/maxresdefault.jpg"),
+            new("h13", "kHCV7wMphh8",  "video.html.lesson13", "3:01",  "https://img.youtube.com/vi/kHCV7wMphh8/maxresdefault.jpg"),
+            new("h14", "02jpjXIwIzU",  "video.html.lesson14", "2:52",  "https://img.youtube.com/vi/02jpjXIwIzU/maxresdefault.jpg"),
+            new("h15", "oANanVa6qWQ",  "video.html.lesson15", "3:23",  "https://img.youtube.com/vi/oANanVa6qWQ/maxresdefault.jpg"),
+            new("h16", "Nf5g6o9h4I8",  "video.html.lesson16", "2:09",  "https://img.youtube.com/vi/Nf5g6o9h4I8/maxresdefault.jpg"),
+            new("h17", "hsdJ0y2xj1c",  "video.html.lesson17", "5:54",  "https://img.youtube.com/vi/hsdJ0y2xj1c/maxresdefault.jpg"),
+            new("h18", "MpPIZhhrBRY",  "video.html.lesson18", "6:49",  "https://img.youtube.com/vi/MpPIZhhrBRY/maxresdefault.jpg"),
+            new("h19", "wsdCsYFyuak",  "video.html.lesson19", "6:45",  "https://img.youtube.com/vi/wsdCsYFyuak/maxresdefault.jpg"),
+            new("h20", "LlY0f-rxu9M",  "video.html.lesson20", "7:16",  "https://img.youtube.com/vi/LlY0f-rxu9M/maxresdefault.jpg"),
+            new("h21", "1D6n87oYr30",  "video.html.lesson21", "7:32",  "https://img.youtube.com/vi/1D6n87oYr30/maxresdefault.jpg"),
+            new("h22", "2JxNAazn6s8",  "video.html.lesson22", "5:08",  "https://img.youtube.com/vi/2JxNAazn6s8/maxresdefault.jpg"),
+            new("h23", "3ABLgW2FyWc",  "video.html.lesson23", "10:04", "https://img.youtube.com/vi/3ABLgW2FyWc/maxresdefault.jpg"),
+            new("h24", "roCkjnrXpAs",  "video.html.lesson24", "8:28",  "https://img.youtube.com/vi/roCkjnrXpAs/maxresdefault.jpg"),
+            new("h25", "ngipmAZgTJA",  "video.html.lesson25", "2:55",  "https://img.youtube.com/vi/ngipmAZgTJA/maxresdefault.jpg"),
         },
         ["css"] = new(),
         ["javascript"] = new(),
@@ -467,6 +484,8 @@
     // ── Progress helpers ───────────────────────────────────────────────────────
     private string GetCourseProgress(string courseId)
     {
+        var course = _courses.FirstOrDefault(c => c.Route == courseId);
+        if (course?.Status == "Completed") return "100";
         if (_progressData.TryGetValue(courseId, out var progress))
         {
             var total = _courseVideos.GetValueOrDefault(courseId, new()).Count;
@@ -482,13 +501,17 @@
     }
 
     private string GetCourseStatus(CourseItem course) =>
-        course.Status == "Started"
-            ? Lang.Get("course.status.started")
-            : Lang.Get("course.status.comingsoon");
+        course.Status switch
+        {
+            "Completed" => Lang.Get("course.status.completed"),
+            "Started" => Lang.Get("course.status.started"),
+            _ => Lang.Get("course.status.comingsoon")
+        };
 
     private string GetStatusClass(CourseItem course) =>
         course.Status.ToLower() switch
         {
+            "completed" => "completed",
             "started" => "started",
             "comingsoon" => "coming-soon",
             _ => ""

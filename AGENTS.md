@@ -18,8 +18,10 @@
 
 ## Notable Details
 - Default culture is Arabic (`ar`), not English
-- InteractiveServer render mode (Program.cs:59-60)
-- MP4 files served as video/mp4 via custom StaticFileOptions (Program.cs:51-56)
+- InteractiveServer render mode (Program.cs:68-69)
+- Videos are YouTube iframes, not local mp4 files
+- Progress tracking & comments: localStorage-based (via JSInterop)
+- Comments support: edit, delete, likes, replies, persisted to localStorage
+- All UI text uses LanguageService keys — never hardcode strings
 - No .sln file - build directly via .csproj
-- No test project - tests would go in `CodeNestWebsite.Tests/` if added
 - **Known issue:** `Navbar..css` has a double-dot typo in csproj (line 16)

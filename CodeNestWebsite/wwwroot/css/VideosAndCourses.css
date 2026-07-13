@@ -536,6 +536,11 @@
     color: #fff;
 }
 
+.course-badge.completed {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    color: #fff;
+}
+
 .playlist-container {
     display: grid;
     grid-template-columns: 320px 1fr;

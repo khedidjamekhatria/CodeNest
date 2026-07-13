@@ -1,0 +1,17 @@
+09 | القوائم (Lists) في HTML  https://youtu.be/z2h5OLgXXSE   3:38
+10 | الجداول (Tables) في HTML https://youtu.be/7J0s67fk4KQ  9:21
+11|  دمج الخلايا في الجداول  https://youtu.be/WtkjomWZuX0        9:14
+12| إدراج الفيديوهات في HTML https://youtu.be/U7wjeBItabI       5:44
+13 | إدراج الملفات الصوتية في HTML  https://youtu.be/kHCV7wMphh8  3:01
+14 | مقدمة إلى النماذج (Forms) في HTML  https://youtu.be/02jpjXIwIzU 2:52
+15 | أشهر أنواع حقول الإدخال في HTML https://youtu.be/oANanVa6qWQ    3:23
+16 | أنواع أخرى من حقول الإدخال في HTML https://youtu.be/Nf5g6o9h4I8 2:09
+17 | حقول الاختيار في HTML https://youtu.be/hsdJ0y2xj1c   5:54
+18 | القوائم المنسدلة ومربعات النص في HTML  https://youtu.be/MpPIZhhrBRY  6:49
+19 | إنشاء التسميات والأزرار في HTML https://youtu.be/wsdCsYFyuak     6:45
+20 | التحكم في حقول الإدخال في HTML https://youtu.be/LlY0f-rxu9M    7:16
+21 | التحقق من بيانات الإدخال في HTML https://youtu.be/1D6n87oYr30  7:32
+22 | الحاويات في HTML (Div & Span) https://youtu.be/2JxNAazn6s8 5:08
+23 | العناصر الدلالية في HTML (Semantic HTML) https://youtu.be/3ABLgW2FyWc 10:04
+24 | المسارات في HTML (Paths)   https://youtu.be/roCkjnrXpAs   8:28
+25 | HTML Entities (الرموز الخاصة في HTML) https://youtu.be/ngipmAZgTJA 2:55
