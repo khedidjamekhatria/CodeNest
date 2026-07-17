@@ -81,7 +81,7 @@ window.registerScrollHandler = function (dotNetRef) {
 
 // Track active section for navbar highlighting
 window.registerActiveSection = function (dotNetRef) {
-    const sections = ['home', 'about', 'experience', 'videos', 'contact'];
+    const sections = ['home', 'about', 'experience', 'videos', 'testimonials', 'contact'];
     
     const handler = () => {
         let current = 'home';
@@ -131,4 +131,13 @@ window.getCourseProgress = function (courseId) {
     const key = 'cn_progress_' + courseId;
     const stored = localStorage.getItem(key);
     return stored ? JSON.parse(stored) : { watched: [], lastWatched: null };
+};
+
+// Save / load testimonials
+window.saveTestimonials = function (json) {
+    localStorage.setItem('cn_testimonials', json);
+};
+
+window.getTestimonials = function () {
+    return localStorage.getItem('cn_testimonials') || '';
 };

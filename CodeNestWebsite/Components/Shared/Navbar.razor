@@ -19,6 +19,7 @@
             <a href="#about" class="nav-link @(_activeSection == "about" ? "active" : "")" @onclick='() => { ScrollTo("about"); _activeSection = "about"; }'>@Lang.Get("nav.about")</a>
             <a href="#experience" class="nav-link @(_activeSection == "experience" ? "active" : "")" @onclick='() => { ScrollTo("experience"); _activeSection = "experience"; }'>@Lang.Get("nav.experience")</a>
             <a href="#videos" class="nav-link @(_activeSection == "videos" ? "active" : "")" @onclick='() => { ScrollTo("videos"); _activeSection = "videos"; }'>@Lang.Get("nav.videos")</a>
+            <a href="#testimonials" class="nav-link @(_activeSection == "testimonials" ? "active" : "")" @onclick='() => { ScrollTo("testimonials"); _activeSection = "testimonials"; }'>@Lang.Get("nav.testimonials")</a>
             <a href="#contact" class="nav-link @(_activeSection == "contact" ? "active" : "")" @onclick='() => { ScrollTo("contact"); _activeSection = "contact"; }'>@Lang.Get("nav.contact")</a>
         </div>
 
@@ -56,6 +57,7 @@
         <a href="#about" class="mobile-nav-link @(_activeSection == "about" ? "active" : "")" @onclick='() => { ScrollTo("about"); _activeSection = "about"; _menuOpen = false; }'>@Lang.Get("nav.about")</a>
         <a href="#experience" class="mobile-nav-link @(_activeSection == "experience" ? "active" : "")" @onclick='() => { ScrollTo("experience"); _activeSection = "experience"; _menuOpen = false; }'>@Lang.Get("nav.experience")</a>
         <a href="#videos" class="mobile-nav-link @(_activeSection == "videos" ? "active" : "")" @onclick='() => { ScrollTo("videos"); _activeSection = "videos"; _menuOpen = false; }'>@Lang.Get("nav.videos")</a>
+        <a href="#testimonials" class="mobile-nav-link @(_activeSection == "testimonials" ? "active" : "")" @onclick='() => { ScrollTo("testimonials"); _activeSection = "testimonials"; _menuOpen = false; }'>@Lang.Get("nav.testimonials")</a>
         <a href="#contact" class="mobile-nav-link @(_activeSection == "contact" ? "active" : "")" @onclick='() => { ScrollTo("contact"); _activeSection = "contact"; _menuOpen = false; }'>@Lang.Get("nav.contact")</a>
     </div>
 </nav>

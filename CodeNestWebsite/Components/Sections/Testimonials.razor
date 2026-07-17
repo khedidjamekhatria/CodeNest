@@ -1,0 +1,183 @@
+@using CodeNest
+@inject AppState AppState
+@inject LanguageService Lang
+@inject IJSRuntime JS
+@implements IDisposable
+
+<section id="testimonials" class="testimonials-section section reveal">
+    <div class="section-container">
+        <div class="section-header">
+            <span class="section-label">
+                <span class="material-icons-round">star</span>
+            </span>
+            <h2 class="section-title">@Lang.Get("testimonials.title")</h2>
+            <p class="section-subtitle">@Lang.Get("testimonials.subtitle")</p>
+            <div class="section-line"></div>
+        </div>
+
+        @if (_testimonials.Count > 0)
+        {
+            <div class="testimonials-grid">
+                @for (int i = 0; i < _testimonials.Count; i++)
+                {
+                    var t = _testimonials[i];
+                    var idx = i;
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">
+                                <span class="material-icons-round">person</span>
+                            </div>
+                            <div class="testimonial-date">@t.Date</div>
+                            <div class="testimonial-actions">
+                                <button class="testimonial-btn edit-btn" @onclick="() => StartEdit(idx)" title="@Lang.Get("testimonials.edit")">
+                                    <span class="material-icons-round">edit</span>
+                                </button>
+                                <button class="testimonial-btn delete-btn" @onclick="() => DeleteTestimonial(idx)" title="@Lang.Get("testimonials.delete")">
+                                    <span class="material-icons-round">delete</span>
+                                </button>
+                            </div>
+                        </div>
+                        @if (_editingIndex == idx)
+                        {
+                            <textarea class="form-textarea edit-textarea"
+                                      @bind="_editText"
+                                      @bind:event="oninput"
+                                      maxlength="500"
+                                      rows="3"></textarea>
+                            <div class="edit-actions">
+                                <button class="form-submit edit-save-btn" @onclick="SaveEdit" disabled="@string.IsNullOrWhiteSpace(_editText)">
+                                    <span class="material-icons-round">check</span>
+                                    @Lang.Get("testimonials.save")
+                                </button>
+                                <button class="edit-cancel-btn" @onclick="CancelEdit">
+                                    <span class="material-icons-round">close</span>
+                                    @Lang.Get("testimonials.cancel")
+                                </button>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="testimonial-text">@t.Text</p>
+                        }
+                    </div>
+                }
+            </div>
+        }
+
+        <div class="testimonial-form-wrapper">
+            <h3 class="form-title">@Lang.Get("testimonials.form_title")</h3>
+            <div class="testimonial-form">
+                <textarea class="form-textarea"
+                          @bind="_newText"
+                          @bind:event="oninput"
+                          placeholder="@Lang.Get("testimonials.text_placeholder")"
+                          maxlength="500"
+                          rows="3"></textarea>
+                <button class="form-submit" @onclick="SubmitTestimonial" disabled="@(!CanSubmit)">
+                    <span class="material-icons-round">send</span>
+                    @Lang.Get("testimonials.submit")
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+@code {
+    private List<Testimonial> _testimonials = new();
+    private string _newText = "";
+    private bool _loaded;
+    private int _editingIndex = -1;
+    private string _editText = "";
+    private bool CanSubmit => !string.IsNullOrWhiteSpace(_newText);
+
+    protected override void OnInitialized()
+    {
+        AppState.OnChange += OnStateChange;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && !_loaded)
+        {
+            _loaded = true;
+            await LoadTestimonials();
+            StateHasChanged();
+        }
+    }
+
+    private async Task LoadTestimonials()
+    {
+        var stored = await JS.InvokeAsync<string>("getTestimonials");
+        if (!string.IsNullOrEmpty(stored))
+        {
+            _testimonials = System.Text.Json.JsonSerializer.Deserialize<List<Testimonial>>(stored) ?? new();
+        }
+    }
+
+    private async Task SaveTestimonials()
+    {
+        var json = System.Text.Json.JsonSerializer.Serialize(_testimonials);
+        await JS.InvokeVoidAsync("saveTestimonials", json);
+    }
+
+    private async Task SubmitTestimonial()
+    {
+        if (!CanSubmit) return;
+
+        _testimonials.Insert(0, new Testimonial
+        {
+            Text = _newText.Trim(),
+            Date = DateTime.Now.ToString("yyyy-MM-dd")
+        });
+        _newText = "";
+        await SaveTestimonials();
+    }
+
+    private void StartEdit(int index)
+    {
+        _editingIndex = index;
+        _editText = _testimonials[index].Text;
+    }
+
+    private async Task SaveEdit()
+    {
+        if (_editingIndex < 0 || _editingIndex >= _testimonials.Count) return;
+        var trimmed = _editText.Trim();
+        if (string.IsNullOrEmpty(trimmed)) return;
+
+        _testimonials[_editingIndex].Text = trimmed;
+        _editingIndex = -1;
+        _editText = "";
+        await SaveTestimonials();
+    }
+
+    private void CancelEdit()
+    {
+        _editingIndex = -1;
+        _editText = "";
+    }
+
+    private async Task DeleteTestimonial(int index)
+    {
+        var confirmed = await JS.InvokeAsync<bool>("confirm", Lang.Get("testimonials.delete_confirm"));
+        if (!confirmed) return;
+
+        _testimonials.RemoveAt(index);
+        if (_editingIndex == index) CancelEdit();
+        else if (_editingIndex > index) _editingIndex--;
+        await SaveTestimonials();
+    }
+
+    private void OnStateChange() => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        AppState.OnChange -= OnStateChange;
+    }
+
+    private class Testimonial
+    {
+        public string Text { get; set; } = "";
+        public string Date { get; set; } = "";
+    }
+}

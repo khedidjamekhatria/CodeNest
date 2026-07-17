@@ -188,6 +188,131 @@
             }
         </div>
 
+        <!-- ═══════════════════════════════════════════════════════════════════
+               SERIES SECTION
+               ═══════════════════════════════════════════════════════════════ -->
+        <div class="subsection-title" style="margin-top: 3rem;">
+            <span class="material-icons-round">auto_stories</span>
+            @Lang.Get("series.title")
+        </div>
+
+        <div class="series-grid">
+            @foreach (var series in _seriesList)
+            {
+                var isOpen = _activeSeriesId == series.Id;
+                <div class="series-card @(isOpen ? "open" : "")">
+                    <div class="series-card-header" @onclick="() => ToggleSeries(series.Id)">
+                        <img src="@series.CoverImg" alt="@Lang.Get(series.TitleKey)" class="series-cover" loading="lazy" />
+                        <div class="series-card-info">
+                            <h3 class="series-card-title">@Lang.Get(series.TitleKey)</h3>
+                            <span class="series-post-count">@series.Posts.Count @Lang.Get("series.posts")</span>
+                        </div>
+                        <span class="material-icons-round series-expand-icon">@(isOpen ? "expand_less" : "expand_more")</span>
+                    </div>
+
+                    @if (isOpen)
+                    {
+                        <div class="series-posts">
+                            @foreach (var post in series.Posts)
+                            {
+                                var postOpen = _activePostId == post.Id;
+                                <div class="series-post @(postOpen ? "open" : "")">
+                                    <div class="series-post-header" @onclick="() => TogglePost(post.Id)">
+                                        <span class="series-post-number">@(series.Posts.IndexOf(post) + 1)</span>
+                                        <span class="series-post-title">@Lang.Get(post.TitleKey)</span>
+                                        <span class="material-icons-round series-post-expand">@(postOpen ? "expand_less" : "expand_more")</span>
+                                    </div>
+                                    @if (postOpen)
+                                    {
+                                        <div class="series-post-body">
+                                            <div class="series-post-content">@((MarkupString)Lang.Get(post.ContentKey))</div>
+                                            @if (!string.IsNullOrEmpty(post.VideoUrl))
+                                            {
+                                                <div class="series-post-video">
+                                                    <iframe src="@post.VideoUrl" frameborder="0" allowfullscreen></iframe>
+                                                </div>
+                                            }
+                                            <div class="series-post-nav">
+                                                @if (series.Posts.IndexOf(post) > 0)
+                                                {
+                                                    var prev = series.Posts[series.Posts.IndexOf(post) - 1];
+                                                    <button class="series-nav-btn prev" @onclick="() => NavigateToPost(prev.Id)">
+                                                        <span class="material-icons-round">chevron_right</span>
+                                                        @Lang.Get("series.prev")
+                                                    </button>
+                                                }
+                                                else
+                                                {
+                                                    <span></span>
+                                                }
+                                                @if (series.Posts.IndexOf(post) < series.Posts.Count - 1)
+                                                {
+                                                    var next = series.Posts[series.Posts.IndexOf(post) + 1];
+                                                    <button class="series-nav-btn next" @onclick="() => NavigateToPost(next.Id)">
+                                                        @Lang.Get("series.next")
+                                                        <span class="material-icons-round">chevron_left</span>
+                                                    </button>
+                                                }
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        </div>
+
+                        <div class="series-actions">
+                            @if (series.IsUnderPreparation)
+                            {
+                                <span class="series-pdf-btn disabled">
+                                    <span class="material-icons-round">picture_as_pdf</span>
+                                    @Lang.Get("series.download")
+                                </span>
+                                <span class="series-watch-btn disabled">
+                                    <span class="material-icons-round">play_circle</span>
+                                    @Lang.Get("series.watch")
+                                </span>
+                            }
+                            else
+                            {
+                                <a href="@series.PdfFile" target="_blank" class="series-pdf-btn">
+                                    <span class="material-icons-round">picture_as_pdf</span>
+                                    @Lang.Get("series.download")
+                                </a>
+                                <button class="series-watch-btn @(string.IsNullOrEmpty(series.VideoUrl) ? "disabled" : "")"
+                                        @onclick="() => OpenSeriesVideo(series.VideoUrl)"
+                                        disabled="@string.IsNullOrEmpty(series.VideoUrl)">
+                                    <span class="material-icons-round">play_circle</span>
+                                    @Lang.Get("series.watch")
+                                </button>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        @* ── Series Video Modal ───────────────────────────────────────────────── *@
+        @if (!string.IsNullOrEmpty(_activeSeriesVideoUrl))
+        {
+            <div class="video-modal-overlay" @onclick="CloseSeriesVideo">
+                <div class="video-modal-container" @onclick:stopPropagation="true">
+                    <button class="video-modal-close" @onclick="CloseSeriesVideo">
+                        <span class="material-icons-round">close</span>
+                    </button>
+                    <div class="video-modal-player">
+                        <iframe src="@_activeSeriesVideoUrl?autoplay=1"
+                                frameborder="0"
+                                allow="autoplay; encrypted-media"
+                                allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @* ═══════════════════════════════════════════════════════════════════
+               PREMIUM COURSES SECTION (مخفي حالياً)
+               ═══════════════════════════════════════════════════════════════ *@
+
         @if (_activeCourseId != null && _courseVideos.ContainsKey(_activeCourseId))
         {
             var videos = _courseVideos[_activeCourseId];
@@ -361,6 +486,17 @@
     private record CourseItem(string TitleKey, string DescriptionKey, string Icon, string Color, string Status, string Route);
     private record CourseVideo(string Id, string YouTubeId, string TitleKey, string Duration, string Thumbnail);
 
+    // ── Premium course model ─────────────────────────────────────────────────
+    private record PremiumCourse(
+        string Id,
+        string TitleKey,
+        string DescKey,
+        string CoverImg,
+        string[] Topics,
+        int Lessons,
+        int TotalHours,
+        string PdfFile);
+
     private record Comment(
         string Id,
         string Author,
@@ -394,12 +530,13 @@
     {
         new("fv1", "xEkTnWhPqx4", "video.intro-programming", "videos/videoscover/intro_to_programming.png"),
         new("fv2", "qDECBoIz_lg",  "video.intro-web-dev",     "videos/videoscover/intro_to_web.png"),
+        new("fv3", "RVMsA5BqEy0",  "video.ai-web-design",     "videos/videoscover/website_ai.png"),
     };
 
     private readonly List<CourseItem> _courses = new()
     {
 new("course.html", "course.html.desc", "HTML", "#e34c26", "Completed", "html"),
-        new("course.css",        "course.css.desc",        "CSS",  "#264de4", "ComingSoon", "css"),
+        new("course.css",        "course.css.desc",        "CSS",  "#264de4", "Started", "css"),
         new("course.javascript", "course.javascript.desc", "JS",   "#f59e0b", "ComingSoon", "javascript"),
     };
 
@@ -433,9 +570,84 @@ new("course.html", "course.html.desc", "HTML", "#e34c26", "Completed", "html"),
             new("h24", "roCkjnrXpAs",  "video.html.lesson24", "8:28",  "https://img.youtube.com/vi/roCkjnrXpAs/maxresdefault.jpg"),
             new("h25", "ngipmAZgTJA",  "video.html.lesson25", "2:55",  "https://img.youtube.com/vi/ngipmAZgTJA/maxresdefault.jpg"),
         },
-        ["css"] = new(),
+        ["css"] = new()
+        {
+            new("c1", "lgEJqu2k8ro", "video.css.lesson1", "16:55", "courses/css/intro_css.png"),
+            new("c2", "gi6eg1g77kk", "video.css.lesson2", "9:40", "https://img.youtube.com/vi/gi6eg1g77kk/maxresdefault.jpg"),
+            new("c3", "hyMxY4Ji04E", "video.css.lesson3", "8:05", "https://img.youtube.com/vi/hyMxY4Ji04E/maxresdefault.jpg"),
+            new("c4", "xI3xlzCpmYE", "video.css.lesson4", "3:18", "https://img.youtube.com/vi/xI3xlzCpmYE/maxresdefault.jpg"),
+        },
         ["javascript"] = new(),
     };
+
+    // ── Premium courses data ──────────────────────────────────────────────────
+    @* مُعلّق حالياً
+    private readonly List<PremiumCourse> _premiumCourses = new()
+    {
+        new("computer-google",
+            "premium.computer-google",
+            "premium.computer-google.desc",
+            "courses/premuim/imgs/informatique.png",
+            new[] { "أساسيات الإعلام الآلي", "Google Drive", "Google Docs", "Google Sheets", "Google Forms", "Gmail", "Google Meet" },
+            7, 12,
+            "pdfs/computer-google.pdf"),
+        new("web-dev",
+            "premium.web-dev",
+            "premium.web-dev.desc",
+            "courses/premuim/imgs/web developement.png",
+            new[] { "HTML", "CSS", "JavaScript", "Responsive Design", "مشاريع عملية", "نشر الموقع" },
+            6, 20,
+            "pdfs/web-development.pdf"),
+    };
+    *@
+
+    // ── Series data ─────────────────────────────────────────────────────────────
+    private readonly List<Series> _seriesList = new()
+    {
+        new("freelancer", "series.freelancer", "courses/series/freelance.jpg", "courses/series/freelance.pdf", new()
+        {
+            new("fl1", "series.freelancer.p1.title", "series.freelancer.p1.content", ""),
+            new("fl2", "series.freelancer.p2.title", "series.freelancer.p2.content", ""),
+            new("fl3", "series.freelancer.p3.title", "series.freelancer.p3.content", ""),
+            new("fl4", "series.freelancer.p4.title", "series.freelancer.p4.content", ""),
+            new("fl5", "series.freelancer.p5.title", "series.freelancer.p5.content", ""),
+            new("fl6", "series.freelancer.p6.title", "series.freelancer.p6.content", ""),
+            new("fl7", "series.freelancer.p7.title", "series.freelancer.p7.content", ""),
+            new("fl8", "series.freelancer.p8.title", "series.freelancer.p8.content", ""),
+            new("fl9", "series.freelancer.p9.title", "series.freelancer.p9.content", ""),
+        }, "https://www.youtube.com/embed/YtKylQ7A9Ec"),
+        new("self-learning", "series.self-learning", "courses/series/self-learning.svg", "pdfs/self-learning-series.pdf", new()
+        {
+            new("sl1", "series.self-learning.p1.title", "series.self-learning.p1.content", ""),
+        }, isUnderPreparation: true),
+    };
+
+    // ── Series toggle methods ────────────────────────────────────────────────────
+    private void ToggleSeries(string id)
+    {
+        _activeSeriesId = _activeSeriesId == id ? null : id;
+        _activePostId = null;
+    }
+
+    private void TogglePost(string id)
+    {
+        _activePostId = _activePostId == id ? null : id;
+    }
+
+    private void OpenSeriesVideo(string? url)
+    {
+        _activeSeriesVideoUrl = url;
+    }
+
+    private void CloseSeriesVideo()
+    {
+        _activeSeriesVideoUrl = null;
+    }
+
+    private void NavigateToPost(string id)
+    {
+        _activePostId = id;
+    }
 
     // ── State ──────────────────────────────────────────────────────────────────
     private string? _playingVideoId = null;
@@ -444,6 +656,13 @@ new("course.html", "course.html.desc", "HTML", "#e34c26", "Completed", "html"),
     private string _currentVideoId = "";
     private bool _openCourseComments = false;
     private string _newCourseComment = "";
+
+    // @* _activePremiumId معلّق *@
+
+    // ── Series state ────────────────────────────────────────────────────────────
+    private string? _activeSeriesId = null;
+    private string? _activePostId = null;
+    private string? _activeSeriesVideoUrl = null;
 
     private Dictionary<string, List<Comment>> _comments = new();
     private string? _openComments = null;
@@ -484,6 +703,7 @@ new("course.html", "course.html.desc", "HTML", "#e34c26", "Completed", "html"),
     // ── Progress helpers ───────────────────────────────────────────────────────
     private string GetCourseProgress(string courseId)
     {
+        if (courseId == "css") return "5";
         var course = _courses.FirstOrDefault(c => c.Route == courseId);
         if (course?.Status == "Completed") return "100";
         if (_progressData.TryGetValue(courseId, out var progress))
@@ -822,5 +1042,54 @@ new("course.html", "course.html.desc", "HTML", "#e34c26", "Completed", "html"),
             }
         }
         StateHasChanged();
+    }
+
+    // ── Social links (replace with actual URLs) ─────────────────────────────────
+    private const string _facebookUrl = "https://facebook.com/CodeNest";
+    private const string _instagramUrl = "https://instagram.com/CodeNest";
+
+    // ── Premium toggle (مُعلّق حالياً) ─────────────────────────────────────────
+    // private void TogglePremium(string id)
+    // {
+    //     _activePremiumId = _activePremiumId == id ? null : id;
+    // }
+
+    // ── Series model classes ─────────────────────────────────────────────────────
+    private class Series
+    {
+        public string Id { get; }
+        public string TitleKey { get; }
+        public string CoverImg { get; }
+        public string PdfFile { get; }
+        public string? VideoUrl { get; }
+        public List<SeriesPost> Posts { get; }
+        public bool IsUnderPreparation { get; }
+
+        public Series(string id, string titleKey, string coverImg, string pdfFile, List<SeriesPost> posts, string? videoUrl = null, bool isUnderPreparation = false)
+        {
+            Id = id;
+            TitleKey = titleKey;
+            CoverImg = coverImg;
+            PdfFile = pdfFile;
+            VideoUrl = videoUrl;
+            Posts = posts;
+            IsUnderPreparation = isUnderPreparation;
+        }
+    }
+
+    private class SeriesPost
+    {
+        public string Id { get; }
+        public string TitleKey { get; }
+        public string ContentKey { get; }
+        public string? VideoUrl { get; }
+
+        public SeriesPost(string id, string titleKey, string contentKey, string? videoUrl)
+        {
+            Id = id;
+            TitleKey = titleKey;
+            ContentKey = contentKey;
+            VideoUrl = videoUrl;
+        }
     }
 }
