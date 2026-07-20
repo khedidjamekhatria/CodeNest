@@ -174,12 +174,20 @@
         {
             new("h1", "01-What_is_html.mp4", "What is HTML?", "4:30", "coursescover/html/h1.png"),
             new("h2", "02-first_Web_Page.mp4", "Create Your First Web Page", "6:15", "coursescover/html/h2.png")
+        },
+        ["css"] = new List<CourseVideo>
+        {
+            new("c1", "01-box_model.mp4", "CSS Box Model — Content, Padding, Border, Margin", "8:16", "coursescover/css/c1.png"),
+            new("c2", "02-border_and_border_radius.mp4", "Borders in CSS — Border & Border Radius", "9:16", "coursescover/css/c2.png"),
+            new("c3", "03-padding_and_margin.mp4", "Spacing in CSS — Padding & Margin", "9:01", "coursescover/css/c3.png"),
+            new("c4", "04-width_and_height.mp4", "Element Dimensions in CSS — Width & Height", "7:28", "coursescover/css/c4.png")
         }
     };
 
     private readonly Dictionary<string, string> _courseTitles = new()
     {
-        ["html"] = "HTML Course"
+        ["html"] = "HTML Course",
+        ["css"] = "CSS Course"
     };
 
     protected override async Task OnInitializedAsync()
