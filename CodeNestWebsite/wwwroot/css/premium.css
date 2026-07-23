@@ -1,0 +1,613 @@
+/* ============================================
+   CodeNest – Premium Courses Section
+   ============================================ */
+
+.premium-section {
+    background: var(--bg-secondary);
+    position: relative;
+    overflow: hidden;
+}
+
+.premium-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--accent-primary-10) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* ── Grid ─────────────────────────────── */
+
+.premium-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* ── Card ─────────────────────────────── */
+
+.premium-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                box-shadow 0.35s ease,
+                border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.premium-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px var(--shadow-color);
+    border-color: var(--accent-primary-10);
+}
+
+/* ── Card Cover ─────────────────────────── */
+
+.premium-card-cover {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.premium-card-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.4) 100%);
+}
+
+.premium-card-cover-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.premium-card-icon {
+    font-size: 3.5rem !important;
+    color: rgba(255, 255, 255, 0.9);
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2));
+}
+
+.premium-card-badge {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 0.35rem 1rem;
+    border-radius: 100px;
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ── Card Body ─────────────────────────── */
+
+.premium-card-body {
+    padding: 1.25rem 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.premium-card-title {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+
+.premium-card-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ── Card Badges / Chips ──────────────── */
+
+.premium-card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-family: var(--font-heading);
+    transition: all 0.2s ease;
+}
+
+.chip .material-icons-round {
+    font-size: 1rem;
+}
+
+.chip-online {
+    background: rgba(6, 182, 212, 0.12);
+    color: #06B6D4;
+}
+
+.chip-female {
+    background: rgba(236, 72, 153, 0.12);
+    color: #ec4899;
+}
+
+.chip-general {
+    background: rgba(124, 58, 237, 0.12);
+    color: var(--accent-primary);
+}
+
+/* ── Card Actions ───────────────────────── */
+
+.premium-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem 1.25rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.premium-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 10px;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.premium-action-btn .material-icons-round {
+    font-size: 1.15rem;
+}
+
+.pdf-btn {
+    background: var(--accent-primary-10);
+    color: var(--accent-primary);
+    flex: 1;
+}
+
+.pdf-btn:hover {
+    background: var(--accent-primary);
+    color: #fff;
+}
+
+.fb-btn {
+    background: rgba(24, 119, 242, 0.1);
+    color: #1877f2;
+}
+
+.fb-btn:hover {
+    background: #1877f2;
+    color: #fff;
+}
+
+.msg-btn {
+    background: rgba(0, 132, 255, 0.1);
+    color: #0084ff;
+}
+
+.msg-btn:hover {
+    background: #0084ff;
+    color: #fff;
+}
+
+/* ── Modal ──────────────────────────────── */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 2rem 1rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+    overflow-y: auto;
+}
+
+.modal-overlay.modal-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-container {
+    background: var(--card-bg);
+    border-radius: 20px;
+    max-width: 680px;
+    width: 100%;
+    overflow: hidden;
+    transform: translateY(40px) scale(0.95);
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+}
+
+.modal-container.modal-open {
+    transform: translateY(0) scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 10;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+}
+
+.modal-close:hover {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.modal-close .material-icons-round {
+    font-size: 1.3rem;
+}
+
+[dir="rtl"] .modal-close {
+    right: auto;
+    left: 1rem;
+}
+
+/* ── Modal Cover ────────────────────────── */
+
+.modal-cover {
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.modal-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.5) 100%);
+}
+
+.modal-cover-content {
+    position: relative;
+    z-index: 1;
+}
+
+.modal-icon {
+    font-size: 5rem !important;
+    color: rgba(255, 255, 255, 0.9);
+    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.3));
+}
+
+/* ── Modal Body ─────────────────────────── */
+
+.modal-body {
+    padding: 1.5rem 2rem 2rem;
+}
+
+.modal-header-info {
+    margin-bottom: 1.5rem;
+}
+
+.modal-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.modal-desc {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+}
+
+.modal-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* ── Modal Stats ────────────────────────── */
+
+.modal-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--bg-secondary);
+    border-radius: 14px;
+    margin-bottom: 1.5rem;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.stat-icon {
+    font-size: 1.5rem !important;
+    color: var(--accent-primary);
+}
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-value {
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.stat-label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+/* ── Modal Sections ─────────────────────── */
+
+.modal-section {
+    margin-bottom: 1.25rem;
+}
+
+.modal-section-title {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.modal-section-title .material-icons-round {
+    font-size: 1.2rem;
+    color: var(--accent-primary);
+}
+
+.modal-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+}
+
+.modal-list li {
+    position: relative;
+    padding-left: 1.35rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.modal-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--accent-primary);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+[dir="rtl"] .modal-list li {
+    padding-left: 0;
+    padding-right: 1.35rem;
+}
+
+[dir="rtl"] .modal-list li::before {
+    left: auto;
+    right: 0;
+}
+
+.modal-text {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+/* ── Modal PDF Note ─────────────────────── */
+
+.modal-pdf-note {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    background: var(--accent-primary-10);
+    border-radius: 14px;
+    margin-bottom: 1.5rem;
+}
+
+.modal-pdf-note .material-icons-round {
+    font-size: 2rem;
+    color: var(--accent-primary);
+}
+
+.modal-pdf-note p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 480px;
+}
+
+.pdf-download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.5rem;
+    background: var(--gradient-primary);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px var(--accent-shadow);
+}
+
+.pdf-download-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px var(--accent-shadow);
+}
+
+.pdf-download-btn .material-icons-round {
+    font-size: 1.2rem;
+}
+
+/* ── Modal Register ─────────────────────── */
+
+.modal-register {
+    text-align: center;
+}
+
+.modal-register-title {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.modal-register-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.register-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: 14px;
+    font-family: var(--font-heading);
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1;
+    max-width: 260px;
+    color: #fff;
+}
+
+.register-fb {
+    background: linear-gradient(135deg, #1877f2, #0d5dc7);
+    box-shadow: 0 4px 16px rgba(24, 119, 242, 0.35);
+}
+
+.register-fb:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(24, 119, 242, 0.45);
+}
+
+.register-msg {
+    background: linear-gradient(135deg, #0084ff, #0063cc);
+    box-shadow: 0 4px 16px rgba(0, 132, 255, 0.35);
+}
+
+.register-msg:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(0, 132, 255, 0.45);
+}
+
+/* ── Responsive ─────────────────────────── */
+
+@media (max-width: 768px) {
+    .premium-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .modal-body {
+        padding: 1.25rem 1.25rem 1.5rem;
+    }
+
+    .modal-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .modal-list {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-register-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .register-btn {
+        max-width: 100%;
+    }
+
+    .modal-cover {
+        aspect-ratio: 16 / 10;
+    }
+}
+
+@media (max-width: 480px) {
+    .premium-card-actions {
+        flex-wrap: wrap;
+    }
+}

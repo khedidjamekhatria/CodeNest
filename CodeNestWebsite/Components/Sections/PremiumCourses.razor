@@ -1,0 +1,292 @@
+@using CodeNest
+@inject AppState AppState
+@inject LanguageService Lang
+@inject IJSRuntime JS
+@implements IDisposable
+
+<section id="premium" class="premium-section section reveal">
+    <div class="section-container">
+        <div class="section-header">
+            <span class="section-label">
+                <span class="material-icons-round">workspace_premium</span>
+            </span>
+            <h2 class="section-title">@Lang.Get("premium.title")</h2>
+            <p class="section-subtitle">@Lang.Get("premium.subtitle")</p>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="premium-grid">
+            @foreach (var course in _courses)
+            {
+                <div class="premium-card" @onclick="() => OpenModal(course.Id)">
+                    <div class="premium-card-cover" style="background: @course.Gradient">
+                        <div class="premium-card-cover-content">
+                            <span class="premium-card-icon material-icons-round">@course.Icon</span>
+                            <span class="premium-card-badge">@Lang.Get("premium.badge")</span>
+                        </div>
+                    </div>
+                    <div class="premium-card-body">
+                        <h3 class="premium-card-title">@Lang.Get(course.TitleKey)</h3>
+                        <p class="premium-card-desc">@Lang.Get(course.DescKey)</p>
+                        <div class="premium-card-badges">
+                            <span class="chip chip-online">
+                                <span class="material-icons-round">language</span>
+                                @Lang.Get("premium.online")
+                            </span>
+                            <span class="chip @(course.IsFemale ? "chip-female" : "chip-general")">
+                                <span class="material-icons-round">@(course.IsFemale ? "female" : "public")</span>
+                                @Lang.Get(course.IsFemale ? "premium.female" : "premium.general")
+                            </span>
+                        </div>
+                    </div>
+                    <div class="premium-card-actions">
+                        <button class="premium-action-btn pdf-btn" @onclick:stopPropagation @onclick="() => DownloadPdf(course.PdfUrl)" title="@Lang.Get("premium.pdf")">
+                            <span class="material-icons-round">picture_as_pdf</span>
+                            <span>PDF</span>
+                        </button>
+                        <a href="@course.FacebookUrl" target="_blank" class="premium-action-btn fb-btn" @onclick:stopPropagation title="Facebook">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="@course.MessengerUrl" target="_blank" class="premium-action-btn msg-btn" @onclick:stopPropagation title="Messenger">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                                <path d="M12 0C5.373 0 0 4.975 0 11.111c0 3.497 1.745 6.616 4.472 8.652V24l4.086-2.242c1.09.301 2.246.464 3.442.464 6.627 0 12-4.974 12-11.111C24 4.975 18.627 0 12 0zm1.193 14.963l-3.056-3.259-5.963 3.259L10.732 8.2l3.131 3.259L19.752 8.2l-6.559 6.763z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@if (_selectedCourse != null)
+{
+    <div class="modal-overlay @(_modalVisible ? "modal-open" : "")" @onclick="CloseModal">
+        <div class="modal-container @(_modalVisible ? "modal-open" : "")" @onclick:stopPropagation>
+            <button class="modal-close" @onclick="CloseModal">
+                <span class="material-icons-round">close</span>
+            </button>
+
+            <div class="modal-cover" style="background: @_selectedCourse.Gradient">
+                <div class="modal-cover-content">
+                    <span class="modal-icon material-icons-round">@_selectedCourse.Icon</span>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-header-info">
+                    <h2 class="modal-title">@Lang.Get(_selectedCourse.TitleKey)</h2>
+                    <p class="modal-desc">@Lang.Get(_selectedCourse.DescKey)</p>
+                    <div class="modal-badges">
+                        <span class="chip chip-online">
+                            <span class="material-icons-round">language</span>
+                            @Lang.Get("premium.online")
+                        </span>
+                        <span class="chip @(_selectedCourse.IsFemale ? "chip-female" : "chip-general")">
+                            <span class="material-icons-round">@(_selectedCourse.IsFemale ? "female" : "public")</span>
+                            @Lang.Get(_selectedCourse.IsFemale ? "premium.female" : "premium.general")
+                        </span>
+                    </div>
+                </div>
+
+                <div class="modal-stats">
+                    <div class="stat-item">
+                        <span class="stat-icon material-icons-round">schedule</span>
+                        <div class="stat-info">
+                            <span class="stat-value">@_selectedCourse.Duration @Lang.Get("premium.hours")</span>
+                            <span class="stat-label">@Lang.Get("premium.duration")</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon material-icons-round">menu_book</span>
+                        <div class="stat-info">
+                            <span class="stat-value">@_selectedCourse.Lessons</span>
+                            <span class="stat-label">@Lang.Get("premium.lessons")</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon material-icons-round">translate</span>
+                        <div class="stat-info">
+                            <span class="stat-value">@Lang.Get("premium.arabic")</span>
+                            <span class="stat-label">@Lang.Get("premium.language")</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon material-icons-round">laptop_chromebook</span>
+                        <div class="stat-info">
+                            <span class="stat-value">@Lang.Get("premium.online")</span>
+                            <span class="stat-label">@Lang.Get("premium.study.method")</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3 class="modal-section-title">
+                        <span class="material-icons-round">school</span>
+                        @Lang.Get("premium.what")
+                    </h3>
+                    <ul class="modal-list">
+                        @foreach (var item in _selectedCourse.Topics)
+                        {
+                            <li>@item</li>
+                        }
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h3 class="modal-section-title">
+                        <span class="material-icons-round">group</span>
+                        @Lang.Get("premium.audience")
+                    </h3>
+                    <p class="modal-text">@Lang.Get(_selectedCourse.AudienceKey)</p>
+                </div>
+
+                <div class="modal-section">
+                    <h3 class="modal-section-title">
+                        <span class="material-icons-round">checklist</span>
+                        @Lang.Get("premium.requirements")
+                    </h3>
+                    <p class="modal-text">@Lang.Get(_selectedCourse.ReqsKey)</p>
+                </div>
+
+                <div class="modal-pdf-note">
+                    <span class="material-icons-round">info</span>
+                    <p>@Lang.Get("premium.pdf.note")</p>
+                    <button class="pdf-download-btn" @onclick="() => DownloadPdf(_selectedCourse.PdfUrl)">
+                        <span class="material-icons-round">picture_as_pdf</span>
+                        @Lang.Get("premium.pdf")
+                    </button>
+                </div>
+
+                <div class="modal-register">
+                    <h3 class="modal-register-title">@Lang.Get("premium.register.title")</h3>
+                    <div class="modal-register-buttons">
+                        <a href="@_selectedCourse.FacebookUrl" target="_blank" class="register-btn register-fb">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                            @Lang.Get("premium.register.facebook")
+                        </a>
+                        <a href="@_selectedCourse.MessengerUrl" target="_blank" class="register-btn register-msg">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                                <path d="M12 0C5.373 0 0 4.975 0 11.111c0 3.497 1.745 6.616 4.472 8.652V24l4.086-2.242c1.09.301 2.246.464 3.442.464 6.627 0 12-4.974 12-11.111C24 4.975 18.627 0 12 0zm1.193 14.963l-3.056-3.259-5.963 3.259L10.732 8.2l3.131 3.259L19.752 8.2l-6.559 6.763z"/>
+                            </svg>
+                            @Lang.Get("premium.register.messenger")
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private class PremiumCourseData
+    {
+        public string Id { get; init; } = "";
+        public string TitleKey { get; init; } = "";
+        public string DescKey { get; init; } = "";
+        public string Gradient { get; init; } = "";
+        public string Icon { get; init; } = "";
+        public bool IsFemale { get; init; }
+        public string Duration { get; init; } = "";
+        public int Lessons { get; init; }
+        public List<string> Topics { get; init; } = new();
+        public string AudienceKey { get; init; } = "";
+        public string ReqsKey { get; init; } = "";
+        public string PdfUrl { get; init; } = "";
+        public string FacebookUrl { get; init; } = "";
+        public string MessengerUrl { get; init; } = "";
+    }
+
+    private readonly List<PremiumCourseData> _courses = new()
+    {
+        new()
+        {
+            Id = "computer-google",
+            TitleKey = "premium.computer-google",
+            DescKey = "premium.computer-google.desc",
+            Gradient = "linear-gradient(135deg, #7C3AED 0%, #6D28D9 50%, #06B6D4 100%)",
+            Icon = "computer",
+            IsFemale = true,
+            Duration = "7",
+            Lessons = 12,
+            Topics = new()
+            {
+                "أساسيات الإعلام الآلي",
+                "Google Drive",
+                "Google Docs",
+                "Google Sheets",
+                "Google Forms",
+                "Gmail",
+                "Google Meet"
+            },
+            AudienceKey = "premium.course.beginners",
+            ReqsKey = "premium.course.basic-pc",
+            PdfUrl = "pdfs/informatique.pdf",
+            FacebookUrl = "https://facebook.com/",
+            MessengerUrl = "https://m.me/"
+        },
+        new()
+        {
+            Id = "web-dev",
+            TitleKey = "premium.web-dev",
+            DescKey = "premium.web-dev.desc",
+            Gradient = "linear-gradient(135deg, #06B6D4 0%, #7C3AED 50%, #6D28D9 100%)",
+            Icon = "code",
+            IsFemale = false,
+            Duration = "6",
+            Lessons = 20,
+            Topics = new()
+            {
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "Responsive Design",
+                "مشاريع عملية",
+                "نشر الموقع"
+            },
+            AudienceKey = "premium.course.web-beginners",
+            ReqsKey = "premium.course.web-reqs",
+            PdfUrl = "pdfs/create_websites.pdf",
+            FacebookUrl = "https://facebook.com/",
+            MessengerUrl = "https://m.me/"
+        }
+    };
+
+    private PremiumCourseData? _selectedCourse;
+    private bool _modalVisible;
+
+    protected override void OnInitialized()
+    {
+        AppState.OnChange += OnStateChange;
+    }
+
+    private void OnStateChange() => InvokeAsync(StateHasChanged);
+
+    private void OpenModal(string courseId)
+    {
+        _selectedCourse = _courses.FirstOrDefault(c => c.Id == courseId);
+        if (_selectedCourse != null)
+        {
+            _modalVisible = true;
+        }
+    }
+
+    private void CloseModal()
+    {
+        _modalVisible = false;
+    }
+
+    private void DownloadPdf(string url)
+    {
+        JS.InvokeVoidAsync("open", url, "_blank");
+    }
+
+    public void Dispose()
+    {
+        AppState.OnChange -= OnStateChange;
+    }
+}

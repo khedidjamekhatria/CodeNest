@@ -16,6 +16,9 @@
             <div class="section-line"></div>
         </div>
 
+        <!-- ═══════════════════════════════════════════════════════════════════
+               LATEST VIDEOS
+               ═══════════════════════════════════════════════════════════════ -->
         <div class="subsection-title">
             <span class="material-icons-round">videocam</span>
             @Lang.Get("videos.section")
@@ -153,7 +156,32 @@
             }
         </div>
 
-        <div class="subsection-title" style="margin-top: 3rem;">
+        <!-- ═══════════════════════════════════════════════════════════════════
+               COURSE TABS — Segmented Control
+               ═══════════════════════════════════════════════════════════════ -->
+        <div class="tabs-wrapper">
+            <div class="tabs-group">
+                <button class="tab-btn @(_activeTab == "free" ? "active" : "")" @onclick='() => SwitchTab("free")'>
+                    <span class="material-icons-round">school</span>
+                    @Lang.Get("tab.free")
+                </button>
+                <button class="tab-btn @(_activeTab == "paid" ? "active" : "")" @onclick='() => SwitchTab("paid")'>
+                    <span class="material-icons-round">workspace_premium</span>
+                    @Lang.Get("tab.paid")
+                </button>
+                <button class="tab-btn @(_activeTab == "guidance" ? "active" : "")" @onclick='() => SwitchTab("guidance")'>
+                    <span class="material-icons-round">explore</span>
+                    @Lang.Get("tab.guidance")
+                </button>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════════════
+               TAB 1 — FREE COURSES
+               ═══════════════════════════════════════════════════════════════ -->
+        <div class="tab-panel @(_activeTab == "free" ? "active" : "")">
+
+        <div class="subsection-title">
             <span class="material-icons-round">school</span>
             @Lang.Get("courses.section")
         </div>
@@ -186,6 +214,97 @@
                     </div>
                 </div>
             }
+        </div>
+
+        </div> @* END: Tab 1 — Free Courses *@
+
+        <!-- ═══════════════════════════════════════════════════════════════════
+               TAB 2 — PAID COURSES (Compact Cards)
+               ═══════════════════════════════════════════════════════════════ -->
+        <div class="tab-panel @(_activeTab == "paid" ? "active" : "")">
+            <div class="pc-section">
+                @foreach (var pc in _premiumCourses)
+                {
+                    <article class="pc-card">
+                        <div class="pc-header">
+                            <div class="pc-header-cover">
+                                <img src="@pc.CoverImg" alt="@Lang.Get(pc.TitleKey)" loading="lazy" />
+                                <span class="pc-header-badge">@Lang.Get("premium.badge")</span>
+                            </div>
+                            <div class="pc-header-info">
+                                <div class="pc-header-tags">
+                                    <span class="pc-tag pc-tag--online">
+                                        <span class="material-icons-round">language</span>
+                                        @Lang.Get("premium.online")
+                                    </span>
+                                    <span class="pc-tag @(pc.IsFemaleOnly ? "pc-tag--female" : "pc-tag--all")">
+                                        <span class="material-icons-round">@(pc.IsFemaleOnly ? "female" : "group")</span>
+                                        @Lang.Get(pc.IsFemaleOnly ? "premium.female" : "premium.each")
+                                    </span>
+                                </div>
+                                <h2 class="pc-header-title">@Lang.Get(pc.TitleKey)</h2>
+                                <p class="pc-header-desc">@Lang.Get(pc.DescKey)</p>
+                                <div class="pc-header-actions">
+                                    <a href="@pc.PdfFile" target="_blank" class="pc-action-btn pc-action-btn--outline">
+                                        <span class="material-icons-round">download</span>
+                                        @Lang.Get("premium.download.outline")
+                                    </a>
+                                    <button class="pc-action-btn pc-action-btn--primary"
+                                            @onclick="() => ToggleRegisterModal(pc.Id)">
+                                        @Lang.Get("premium.register.now")
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+        </div>
+
+        @* ── Register Modal ───────────────────────────────────────────────── *@
+        @if (_activeRegisterModal != null)
+        {
+            var modalPc = _premiumCourses.First(p => p.Id == _activeRegisterModal);
+            <div class="pc-modal-overlay" @onclick="CloseRegisterModal">
+                <div class="pc-modal" @onclick:stopPropagation>
+                    <button class="pc-modal-close material-icons-round" @onclick="CloseRegisterModal">close</button>
+                    <div class="pc-modal-header">
+                        <h3>@Lang.Get("premium.register.modal.title")</h3>
+                        <p>@Lang.Get("premium.register.modal.subtitle")</p>
+                    </div>
+                    <div class="pc-modal-body">
+                        <a href="@modalPc.FacebookUrl" target="_blank" rel="noopener noreferrer"
+                           class="pc-modal-btn pc-modal-btn--facebook"
+                           @onclick="CloseRegisterModal">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                            Facebook
+                        </a>
+                        <a href="@modalPc.InstagramUrl" target="_blank" rel="noopener noreferrer"
+                           class="pc-modal-btn pc-modal-btn--instagram"
+                           @onclick="CloseRegisterModal">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                            </svg>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- ═══════════════════════════════════════════════════════════════════
+               TAB 3 — GUIDANCE COURSES
+               ═══════════════════════════════════════════════════════════════ -->
+        <div class="tab-panel @(_activeTab == "guidance" ? "active" : "")">
+            <div class="guidance-placeholder">
+                <div class="guidance-icon-wrapper">
+                    <span class="material-icons-round">explore</span>
+                </div>
+                <h3>@Lang.Get("guidance.coming-soon")</h3>
+                <p>@Lang.Get("guidance.message")</p>
+            </div>
         </div>
 
         <!-- ═══════════════════════════════════════════════════════════════════
@@ -493,9 +612,15 @@
         string DescKey,
         string CoverImg,
         string[] Topics,
-        int Lessons,
+        string[] Features,
         int TotalHours,
-        string PdfFile);
+        int Lessons,
+        string Instructor,
+        string ObjectivesKey,
+        string PdfFile,
+        bool IsFemaleOnly,
+        string FacebookUrl,
+        string InstagramUrl);
 
     private record Comment(
         string Id,
@@ -585,30 +710,43 @@ new("course.html", "course.html.desc", "HTML", "#e34c26", "Completed", "html"),
             new("c11", "F4lFybYGKWI", "video.css.lesson11", "9:16", "https://img.youtube.com/vi/F4lFybYGKWI/maxresdefault.jpg"),
             new("c12", "ifg6RVN5t9A", "video.css.lesson12", "9:01", "https://img.youtube.com/vi/ifg6RVN5t9A/maxresdefault.jpg"),
             new("c13", "0TDWWT6nbsA", "video.css.lesson13", "7:28", "https://img.youtube.com/vi/0TDWWT6nbsA/maxresdefault.jpg"),
+            new("c14", "_cswG_EhJus", "video.css.lesson14", "4:54", "https://img.youtube.com/vi/_cswG_EhJus/maxresdefault.jpg"),
+            new("c15", "KyR211JrnEM", "video.css.lesson15", "8:15", "https://img.youtube.com/vi/KyR211JrnEM/maxresdefault.jpg"),
+            new("c16", "QylAGH4T8vI", "video.css.lesson16", "10:28", "https://img.youtube.com/vi/QylAGH4T8vI/maxresdefault.jpg"),
         },
         ["javascript"] = new(),
     };
 
     // ── Premium courses data ──────────────────────────────────────────────────
-    @* مُعلّق حالياً
     private readonly List<PremiumCourse> _premiumCourses = new()
     {
-        new("computer-google",
-            "premium.computer-google",
-            "premium.computer-google.desc",
-            "courses/premuim/imgs/informatique.png",
-            new[] { "أساسيات الإعلام الآلي", "Google Drive", "Google Docs", "Google Sheets", "Google Forms", "Gmail", "Google Meet" },
+        new("office-google",
+            "premium.office.title",
+            "premium.office.desc",
+            "courses/premuim/imgs/informatique.jpg",
+            new[] { "أساسيات الإعلام الآلي", "Windows", "Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint", "Google Drive", "Google Docs", "Google Sheets", "Google Forms", "Gmail", "Google Meet" },
+            new[] { "feature.exercises", "feature.resources", "feature.support", "feature.beginner", "feature.certificate" },
             7, 12,
-            "pdfs/computer-google.pdf"),
+            "Khedidja Mekhatria",
+            "premium.office.objectives",
+            "courses/premuim/pdfs/informatique.pdf",
+            true,
+            "https://www.facebook.com/honnaacademy",
+            "https://www.instagram.com/honna_academy?igsh=MXY3bGh6b2JhbWJwZw=="),
         new("web-dev",
-            "premium.web-dev",
-            "premium.web-dev.desc",
-            "courses/premuim/imgs/web developement.png",
-            new[] { "HTML", "CSS", "JavaScript", "Responsive Design", "مشاريع عملية", "نشر الموقع" },
+            "premium.web.title",
+            "premium.web.desc",
+            "courses/premuim/imgs/web_developement.jpg",
+            new[] { "HTML", "CSS", "JavaScript", "Responsive Design", "AI Tools", "مشاريع عملية", "نشر الموقع" },
+            new[] { "feature.exercises", "feature.projects", "feature.support", "feature.beginner", "feature.certificate" },
             6, 20,
-            "pdfs/web-development.pdf"),
+            "Khedidja Mekhatria",
+            "premium.web.objectives",
+            "courses/premuim/pdfs/create_websites.pdf",
+            false,
+            "https://www.facebook.com/profile.php?id=61572114668211",
+            "https://www.instagram.com/miradigitalna?igsh=MWs0N2tocWNwZ2J0cg=="),
     };
-    *@
 
     // ── Series data ─────────────────────────────────────────────────────────────
     private readonly List<Series> _seriesList = new()
@@ -666,7 +804,42 @@ new("course.html", "course.html.desc", "HTML", "#e34c26", "Completed", "html"),
     private bool _openCourseComments = false;
     private string _newCourseComment = "";
 
-    // @* _activePremiumId معلّق *@
+    // ── Tab state ─────────────────────────────────────────────────────────────
+    private string _activeTab = "free";
+    private int _tabIndex => _activeTab switch
+    {
+        "free" => 0,
+        "paid" => 1,
+        "guidance" => 2,
+        _ => 0
+    };
+
+    private void SwitchTab(string tab)
+    {
+        _activeTab = tab;
+    }
+
+    // ── Premium register popup ────────────────────────────────────────────────
+    private string? _activeRegisterModal;
+
+    private async Task ToggleRegisterModal(string id)
+    {
+        if (_activeRegisterModal == id)
+        {
+            await CloseRegisterModal();
+        }
+        else
+        {
+            _activeRegisterModal = id;
+        }
+    }
+
+    private async Task CloseRegisterModal()
+    {
+        if (_activeRegisterModal == null) return;
+        _activeRegisterModal = null;
+        await JS.InvokeVoidAsync("pcModal.close");
+    }
 
     // ── Series state ────────────────────────────────────────────────────────────
     private string? _activeSeriesId = null;
@@ -701,6 +874,11 @@ new("course.html", "course.html.desc", "HTML", "#e34c26", "Completed", "html"),
             await LoadProgressFromStorage();
             await LoadLikedComments();
             StateHasChanged();
+        }
+
+        if (_activeRegisterModal != null)
+        {
+            await JS.InvokeVoidAsync("pcModal.open");
         }
     }
 
@@ -1056,12 +1234,6 @@ new("course.html", "course.html.desc", "HTML", "#e34c26", "Completed", "html"),
     // ── Social links (replace with actual URLs) ─────────────────────────────────
     private const string _facebookUrl = "https://facebook.com/CodeNest";
     private const string _instagramUrl = "https://instagram.com/CodeNest";
-
-    // ── Premium toggle (مُعلّق حالياً) ─────────────────────────────────────────
-    // private void TogglePremium(string id)
-    // {
-    //     _activePremiumId = _activePremiumId == id ? null : id;
-    // }
 
     // ── Series model classes ─────────────────────────────────────────────────────
     private class Series

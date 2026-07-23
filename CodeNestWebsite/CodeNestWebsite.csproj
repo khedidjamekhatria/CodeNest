@@ -16,6 +16,7 @@
     <None Include="wwwroot\css\Navbar..css" />
     <None Include="wwwroot\css\ScrollToTop.css" />
     <None Include="wwwroot\css\VideosAndCourses.css" />
+    <None Include="wwwroot\css\premium.css" />
   </ItemGroup>
 
 </Project>

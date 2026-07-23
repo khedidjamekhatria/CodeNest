@@ -11,6 +11,7 @@ public class LanguageService
         ["nav.home"] = new() { ["en"] = "Home", ["ar"] = "الرئيسية", ["fr"] = "Accueil" },
         ["nav.about"] = new() { ["en"] = "About", ["ar"] = "حول", ["fr"] = "À propos" },
         ["nav.experience"] = new() { ["en"] = "Experience", ["ar"] = "الخبرة", ["fr"] = "Expérience" },
+        ["nav.premium"] = new() { ["en"] = "Premium Courses", ["ar"] = "دورات مدفوعة", ["fr"] = "Cours Premium" },
         ["nav.videos"] = new() { ["en"] = "Videos & Courses", ["ar"] = "مقاطع ودورات", ["fr"] = "Vidéos & Cours" },
         ["nav.testimonials"] = new() { ["en"] = "Testimonials", ["ar"] = "الآراء", ["fr"] = "Avis" },
         ["nav.contact"] = new() { ["en"] = "Contact", ["ar"] = "تواصل", ["fr"] = "Contact" },
@@ -156,6 +157,24 @@ public class LanguageService
         ["premium.web-dev"] = new() { ["en"] = "Web Development", ["ar"] = "إنشاء مواقع الويب", ["fr"] = "Création de sites web" },
         ["premium.web-dev.desc"] = new() { ["en"] = "A professional course to learn modern web development step by step.", ["ar"] = "دورة احترافية لتعلم تطوير مواقع الويب الحديثة خطوة بخطوة.", ["fr"] = "Un cours professionnel pour apprendre le développement web moderne étape par étape." },
         ["premium.hours"] = new() { ["en"] = "hours", ["ar"] = "ساعات", ["fr"] = "heures" },
+        ["premium.online"] = new() { ["en"] = "Online", ["ar"] = "عبر الإنترنت", ["fr"] = "En ligne" },
+        ["premium.female"] = new() { ["en"] = "For girls only", ["ar"] = "للبنات فقط", ["fr"] = "Pour filles seulement" },
+        ["premium.general"] = new() { ["en"] = "General", ["ar"] = "عامة", ["fr"] = "Général" },
+        ["premium.what"] = new() { ["en"] = "What will you learn?", ["ar"] = "ماذا ستتعلم؟", ["fr"] = "Qu'apprendrez-vous ?" },
+        ["premium.audience"] = new() { ["en"] = "Target audience", ["ar"] = "الفئة المستهدفة", ["fr"] = "Public cible" },
+        ["premium.requirements"] = new() { ["en"] = "Requirements", ["ar"] = "المتطلبات", ["fr"] = "Prérequis" },
+        ["premium.language"] = new() { ["en"] = "Language", ["ar"] = "اللغة", ["fr"] = "Langue" },
+        ["premium.study.method"] = new() { ["en"] = "Study method", ["ar"] = "طريقة الدراسة", ["fr"] = "Méthode d'étude" },
+        ["premium.pdf.note"] = new() { ["en"] = "For detailed syllabus and all course topics, download the course brochure PDF.", ["ar"] = "للاطلاع على جميع المحاور والدروس بالتفصيل، يمكنك تحميل الملف التعريفي للدورة بصيغة PDF.", ["fr"] = "Pour consulter le programme détaillé et tous les sujets du cours, téléchargez la brochure PDF." },
+        ["premium.register.title"] = new() { ["en"] = "Registration & Inquiries", ["ar"] = "التسجيل والاستفسار", ["fr"] = "Inscription et renseignements" },
+        ["premium.register.facebook"] = new() { ["en"] = "Register via Facebook", ["ar"] = "التسجيل عبر فيسبوك", ["fr"] = "S'inscrire via Facebook" },
+        ["premium.register.messenger"] = new() { ["en"] = "Contact via Messenger", ["ar"] = "التواصل عبر Messenger", ["fr"] = "Contacter via Messenger" },
+        ["premium.register.instagram"] = new() { ["en"] = "Contact via Instagram", ["ar"] = "التواصل عبر Instagram", ["fr"] = "Contacter via Instagram" },
+        ["premium.course.beginners"] = new() { ["en"] = "Beginners, students, and job seekers", ["ar"] = "المبتدئون والطلاب والباحثون عن عمل", ["fr"] = "Débutants, étudiants et chercheurs d'emploi" },
+        ["premium.course.basic-pc"] = new() { ["en"] = "Basic computer skills", ["ar"] = "مهارات حاسوبية أساسية", ["fr"] = "Compétences informatiques de base" },
+        ["premium.course.web-beginners"] = new() { ["en"] = "Anyone who wants to learn web development from scratch", ["ar"] = "كل من يريد تعلم تطوير الويب من الصفر", ["fr"] = "Toute personne souhaitant apprendre le développement web à partir de zéro" },
+        ["premium.course.web-reqs"] = new() { ["en"] = "A computer with internet access", ["ar"] = "حاسوب مع اتصال بالإنترنت", ["fr"] = "Un ordinateur avec accès à Internet" },
+        ["premium.arabic"] = new() { ["en"] = "Arabic", ["ar"] = "العربية", ["fr"] = "Arabe" },
         ["video.html.lesson2"] = new() { ["en"] = "Create Your First Web Page", ["ar"] = "أنشئ أول صفحة ويب", ["fr"] = "Créez votre première page web" },
         ["video.html.lesson3"] = new() { ["en"] = "Headings & Text Structure", ["ar"] = "العناوين وبنية النص", ["fr"] = "Titres et structure du texte" },
         ["video.html.lesson4"] = new() { ["en"] = "Paragraphs & Line Breaks", ["ar"] = "الفقرات وواصل السطر", ["fr"] = "Paragraphes et sauts de ligne" },
@@ -195,6 +214,52 @@ public class LanguageService
         ["video.css.lesson11"] = new() { ["en"] = "Borders in CSS — Border & Border Radius Properties", ["ar"] = "الحدود في CSS | Border و Border Radius", ["fr"] = "Bordures en CSS — Propriétés Border & Border Radius" },
         ["video.css.lesson12"] = new() { ["en"] = "Spacing in CSS — Padding & Margin Explained", ["ar"] = "المسافات في CSS | Padding و Margin", ["fr"] = "Espacement en CSS — Explication de Padding & Margin" },
         ["video.css.lesson13"] = new() { ["en"] = "Element Dimensions in CSS — Width & Height", ["ar"] = "أبعاد العناصر في CSS | Width و Height", ["fr"] = "Dimensions des éléments en CSS — Width & Height" },
+        ["video.css.lesson14"] = new() { ["en"] = "Display Property in CSS — Inline, Block & Inline-Block", ["ar"] = "خاصية Display في CSS | Inline-Block", ["fr"] = "Propriété Display en CSS — Inline, Block & Inline-Block" },
+        ["video.css.lesson15"] = new() { ["en"] = "Introduction to Flexbox — Display Flex, Flex Direction & Gap", ["ar"] = "مقدمة إلى Flexbox | Display Flex و Flex Direction و Gap", ["fr"] = "Introduction à Flexbox — Display Flex, Flex Direction & Gap" },
+        ["video.css.lesson16"] = new() { ["en"] = "Aligning Items in Flexbox — Justify Content & Align Items", ["ar"] = "محاذاة العناصر في Flexbox | Justify Content و Align Items", ["fr"] = "Alignement des éléments en Flexbox — Justify Content & Align Items" },
+
+        // ── Tabs ──────────────────────────────────────────────────────────────────
+        ["tab.free"] = new() { ["en"] = "Free Courses", ["ar"] = "الدورات المجانية", ["fr"] = "Cours gratuits" },
+        ["tab.paid"] = new() { ["en"] = "Paid Courses", ["ar"] = "الدورات المدفوعة", ["fr"] = "Cours payants" },
+        ["tab.guidance"] = new() { ["en"] = "Guidance Courses", ["ar"] = "دورات إرشادية", ["fr"] = "Cours d'orientation" },
+
+        // ── Premium (new) ─────────────────────────────────────────────────────────
+        ["premium.each"] = new() { ["en"] = "For everyone", ["ar"] = "للجميع", ["fr"] = "Pour tout le monde" },
+        ["premium.objectives"] = new() { ["en"] = "Learning Objectives", ["ar"] = "الأهداف التعليمية", ["fr"] = "Objectifs d'apprentissage" },
+        ["premium.features"] = new() { ["en"] = "Course Features", ["ar"] = "مميزات الدورة", ["fr"] = "Caractéristiques du cours" },
+        ["premium.download.outline"] = new() { ["en"] = "Download Course Outline (PDF)", ["ar"] = "تحميل تفاصيل الدورة (PDF)", ["fr"] = "Télécharger le plan du cours (PDF)" },
+        ["premium.course.type"] = new() { ["en"] = "Course Type", ["ar"] = "نوع الدورة", ["fr"] = "Type de cours" },
+        ["premium.course.format"] = new() { ["en"] = "Format", ["ar"] = "الصيغة", ["fr"] = "Format" },
+        ["premium.course.lessons"] = new() { ["en"] = "Number of Lessons", ["ar"] = "عدد الدروس", ["fr"] = "Nombre de leçons" },
+        ["premium.register.text"] = new() { ["en"] = "Secure your spot now! Register via your preferred platform.", ["ar"] = "احجز مقعدك الآن! سجل عبر المنصة التي تفضلها.", ["fr"] = "Réservez votre place maintenant ! Inscrivez-vous via votre plateforme préférée." },
+        ["premium.register.now"] = new() { ["en"] = "Register Now", ["ar"] = "سجل الآن", ["fr"] = "Inscrivez-vous maintenant" },
+        ["premium.register.modal.title"] = new() { ["en"] = "Register for the Course", ["ar"] = "سجل في الدورة", ["fr"] = "Inscrivez-vous au cours" },
+        ["premium.register.modal.subtitle"] = new() { ["en"] = "Choose a platform to complete registration.", ["ar"] = "اختر منصة التواصل لإتمام التسجيل.", ["fr"] = "Choisissez une plateforme pour finaliser l'inscription." },
+        ["premium.instructor"] = new() { ["en"] = "Instructor", ["ar"] = "المدربة", ["fr"] = "Formatrice" },
+
+        // ── Premium courses ───────────────────────────────────────────────────────
+        ["premium.office.title"] = new() { ["en"] = "Computer Science & Google Tools", ["ar"] = "الإعلام الآلي وأدوات Google", ["fr"] = "Informatique et outils Google" },
+        ["premium.office.desc"] = new() { ["en"] = "Learn the fundamentals of Microsoft Office and essential Google tools to use them professionally in study and work.", ["ar"] = "تعلم أساسيات Microsoft Office وأهم أدوات Google لاستخدامها باحتراف في الدراسة والعمل.", ["fr"] = "Apprenez les bases de Microsoft Office et les outils Google essentiels pour les utiliser professionnellement dans vos études et votre travail." },
+        ["premium.office.objectives"] = new() { ["en"] = "Master computer basics, Microsoft Office (Word, Excel, PowerPoint), and Google tools (Drive, Docs, Sheets, Forms, Gmail, Meet) to excel in your studies and career.", ["ar"] = "إتقان أساسيات الحاسوب و Microsoft Office وأدوات Google للتفوق في الدراسة والعمل.", ["fr"] = "Maîtrisez les bases de l'informatique, Microsoft Office et les outils Google pour exceller dans vos études et votre carrière." },
+        ["premium.web.title"] = new() { ["en"] = "Website Development", ["ar"] = "إنشاء المواقع الإلكترونية", ["fr"] = "Création de sites web" },
+        ["premium.web.desc"] = new() { ["en"] = "Learn to design and develop websites from scratch using HTML and CSS, with an introduction to JavaScript and AI.", ["ar"] = "تعلم تصميم وتطوير مواقع الويب من الصفر باستخدام HTML و CSS مع مقدمة في JavaScript والذكاء الاصطناعي.", ["fr"] = "Apprenez à concevoir et développer des sites web de zéro en utilisant HTML et CSS, avec une introduction à JavaScript et à l'IA." },
+        ["premium.web.objectives"] = new() { ["en"] = "Build modern, responsive websites from scratch using HTML, CSS, JavaScript, and AI tools. Learn to design, develop, and deploy real-world projects.", ["ar"] = "بناء مواقع ويب حديثة ومتجاوبة من الصفر باستخدام HTML و CSS و JavaScript وأدوات الذكاء الاصطناعي.", ["fr"] = "Construisez des sites web modernes et responsives de A à Z en utilisant HTML, CSS, JavaScript et des outils IA." },
+
+        // ── Premium features ──────────────────────────────────────────────────────
+        ["feature.exercises"] = new() { ["en"] = "Practical exercises", ["ar"] = "تمارين عملية", ["fr"] = "Exercices pratiques" },
+        ["feature.resources"] = new() { ["en"] = "Downloadable resources", ["ar"] = "ملفات قابلة للتحميل", ["fr"] = "Ressources téléchargeables" },
+        ["feature.support"] = new() { ["en"] = "One year support", ["ar"] = "دعم لمدة سنة", ["fr"] = "Support d'un an" },
+        ["feature.beginner"] = new() { ["en"] = "Beginner friendly", ["ar"] = "مناسب للمبتدئين", ["fr"] = "Adapté aux débutants" },
+        ["feature.projects"] = new() { ["en"] = "Real projects", ["ar"] = "مشاريع حقيقية", ["fr"] = "Projets réels" },
+        ["feature.certificate"] = new() { ["en"] = "Certificate ready", ["ar"] = "شهادة إتمام", ["fr"] = "Certificat" },
+
+        // ── Learning Paths ────────────────────────────────────────────────────────
+        ["paths.coming-soon"] = new() { ["en"] = "Coming Soon", ["ar"] = "قريباً", ["fr"] = "Bientôt disponible" },
+        ["paths.message"] = new() { ["en"] = "Learning paths will be available soon. We're crafting structured learning journeys for you.", ["ar"] = "مسارات التعلم ستكون متاحة قريباً. نحن نعد رحلات تعليمية منظمة لك.", ["fr"] = "Les parcours d'apprentissage seront bientôt disponibles. Nous préparons des parcours structurés pour vous." },
+
+        // ── Guidance Courses ────────────────────────────────────────────────────────
+        ["guidance.coming-soon"] = new() { ["en"] = "Guidance Courses", ["ar"] = "دورات إرشادية", ["fr"] = "Cours d'orientation" },
+        ["guidance.message"] = new() { ["en"] = "Guidance courses will be available soon. We're preparing professional guidance content to help you choose the right learning path.", ["ar"] = "الدورات الإرشادية ستكون متاحة قريباً. نحن نعد محتوى إرشادياً احترافياً لمساعدتك في اختيار مسار التعلم المناسب.", ["fr"] = "Les cours d'orientation seront bientôt disponibles. Nous préparons du contenu d'orientation professionnel pour vous aider à choisir le bon parcours d'apprentissage." },
 
         // ── Series section ──────────────────────────────────────────────────────────
         ["series.title"] = new() { ["en"] = "Series", ["ar"] = "السلسلات", ["fr"] = "Séries" },

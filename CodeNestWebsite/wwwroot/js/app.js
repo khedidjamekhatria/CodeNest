@@ -141,3 +141,30 @@ window.saveTestimonials = function (json) {
 window.getTestimonials = function () {
     return localStorage.getItem('cn_testimonials') || '';
 };
+
+// ── Register modal handler ────────────────────────────────────────
+// Manages the registration modal: escape key close, body scroll lock.
+window.pcModal = {
+    _escHandler: null,
+
+    open: function () {
+        document.body.style.overflow = 'hidden';
+
+        if (this._escHandler) document.removeEventListener('keydown', this._escHandler);
+        this._escHandler = function (e) {
+            if (e.key === 'Escape') {
+                var closeBtn = document.querySelector('.pc-modal-close');
+                if (closeBtn) closeBtn.click();
+            }
+        };
+        document.addEventListener('keydown', this._escHandler);
+    },
+
+    close: function () {
+        document.body.style.overflow = '';
+        if (this._escHandler) {
+            document.removeEventListener('keydown', this._escHandler);
+            this._escHandler = null;
+        }
+    }
+};
