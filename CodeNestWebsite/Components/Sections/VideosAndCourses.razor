@@ -298,13 +298,88 @@
                TAB 3 — GUIDANCE COURSES
                ═══════════════════════════════════════════════════════════════ -->
         <div class="tab-panel @(_activeTab == "guidance" ? "active" : "")">
-            <div class="guidance-placeholder">
-                <div class="guidance-icon-wrapper">
-                    <span class="material-icons-round">explore</span>
-                </div>
-                <h3>@Lang.Get("guidance.coming-soon")</h3>
-                <p>@Lang.Get("guidance.message")</p>
+            <div class="subsection-title">
+                <span class="material-icons-round">explore</span>
+                @Lang.Get("guidance.section")
             </div>
+
+            <div class="courses-grid">
+                <div class="course-card reveal @(_guidanceCourseOpen ? "active-card" : "")"
+                     @onclick="ToggleGuidanceCourse">
+                    <div class="course-header">
+                        <div class="course-icon" style="background: linear-gradient(135deg, #7C3AED, #06B6D4)">
+                            <span class="material-icons-round">explore</span>
+                        </div>
+                        <div class="course-content">
+                            <h3 class="course-title">@Lang.Get("guidance.course.title")</h3>
+                            <p class="course-description">@Lang.Get("guidance.course.desc")</p>
+                        </div>
+                    </div>
+                    <div class="course-footer">
+                        <span class="course-badge started">@_guidanceVideos.Count @Lang.Get("course.videos")</span>
+                    </div>
+                </div>
+            </div>
+
+            @if (_guidanceCourseOpen)
+            {
+                var current = _guidanceVideos.FirstOrDefault(v => v.Id == _currentGuidanceVideoId);
+
+                <div class="playlist-container" id="guidance-player-area">
+                    <div class="playlist-sidebar">
+                        <div class="playlist-header">
+                            <h3>@Lang.Get("guidance.course.title")</h3>
+                            <span class="playlist-count">@_guidanceVideos.Count @Lang.Get("course.videos")</span>
+                        </div>
+                        <div class="playlist-items">
+                            @for (int i = 0; i < _guidanceVideos.Count; i++)
+                            {
+                                var v = _guidanceVideos[i];
+                                var num = i + 1;
+                                <div class="playlist-item @(_currentGuidanceVideoId == v.Id ? "active" : "")"
+                                     @onclick="() => SelectGuidanceVideo(v.Id)">
+                                    <img src="@v.Thumbnail" alt="Video Thumbnail" class="playlist-item-thumbnail" />
+                                    <div class="playlist-item-number">@num</div>
+                                    <div class="playlist-item-info">
+                                        <span class="playlist-item-title">@Lang.Get(v.TitleKey)</span>
+                                        <span class="playlist-item-duration">@v.Duration</span>
+                                    </div>
+                                    <span class="material-icons-round playlist-item-playing">
+                                        @(_currentGuidanceVideoId == v.Id ? "play_arrow" : "play_circle_outline")
+                                    </span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="playlist-player">
+                        @if (current != null)
+                        {
+                            <div class="video-wrapper">
+                                @if (_playingGuidanceVideoId == current.Id)
+                                {
+                                    <iframe src="https://www.youtube.com/embed/@current.YouTubeId?autoplay=1"
+                                            frameborder="0"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                            allowfullscreen></iframe>
+                                }
+                                else
+                                {
+                                    <div class="video-thumbnail" @onclick="() => PlayGuidanceVideo(current.Id)">
+                                        <img src="@current.Thumbnail" alt="@Lang.Get(current.TitleKey)" />
+                                        <div class="play-overlay large">
+                                            <span class="material-icons-round">play_arrow</span>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                            <div class="video-info">
+                                <h3 class="video-title">@Lang.Get(current.TitleKey)</h3>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
         </div>
 
         <!-- ═══════════════════════════════════════════════════════════════════
@@ -404,7 +479,43 @@
                                     @Lang.Get("series.watch")
                                 </button>
                             }
+                            @if (series.YoutubeUrls.Count > 0)
+                            {
+                                <button class="series-yt-btn"
+                                        @onclick="() => ToggleYoutubeSources(series.Id)">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                                    </svg>
+                                    @Lang.Get("series.sources")
+                                </button>
+                            }
                         </div>
+
+                        @if (_activeYoutubeSeriesId == series.Id)
+                        {
+                            <div class="yt-sources-overlay" @onclick="() => ToggleYoutubeSources(series.Id)">
+                                <div class="yt-sources-panel" @onclick:stopPropagation="true">
+                                    <button class="yt-sources-close" @onclick="() => ToggleYoutubeSources(series.Id)">
+                                        <span class="material-icons-round">close</span>
+                                    </button>
+                                    <h4 class="yt-sources-title">
+                                        <svg viewBox="0 0 24 24" width="22" height="22" fill="#FF0000">
+                                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                                        </svg>
+                                        @Lang.Get("series.sources")
+                                    </h4>
+                                    <div class="yt-sources-list">
+                                        @for (int i = 0; i < series.YoutubeUrls.Count; i++)
+                                        {
+                                            var url = series.YoutubeUrls[i];
+                                            <div class="yt-sources-item">
+                                                <iframe src="@url" frameborder="0" allowfullscreen></iframe>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
                     }
                 </div>
             }
@@ -713,6 +824,7 @@ new("course.html", "course.html.desc", "HTML", "#e34c26", "Completed", "html"),
             new("c14", "_cswG_EhJus", "video.css.lesson14", "4:54", "https://img.youtube.com/vi/_cswG_EhJus/maxresdefault.jpg"),
             new("c15", "KyR211JrnEM", "video.css.lesson15", "8:15", "https://img.youtube.com/vi/KyR211JrnEM/maxresdefault.jpg"),
             new("c16", "QylAGH4T8vI", "video.css.lesson16", "10:28", "https://img.youtube.com/vi/QylAGH4T8vI/maxresdefault.jpg"),
+            new("c17", "rQEF9HiPogk", "video.css.lesson17", "27:07", "https://img.youtube.com/vi/rQEF9HiPogk/maxresdefault.jpg"),
         },
         ["javascript"] = new(),
     };
@@ -749,6 +861,25 @@ new("course.html", "course.html.desc", "HTML", "#e34c26", "Completed", "html"),
     };
 
     // ── Series data ─────────────────────────────────────────────────────────────
+    // ── Guidance courses data ────────────────────────────────────────────────
+    private readonly List<CourseVideo> _guidanceVideos = new()
+    {
+        new("g1",  "Z631SKN88Fg", "video.guidance.lesson0",  "1:20", "https://img.youtube.com/vi/Z631SKN88Fg/maxresdefault.jpg"),
+        new("g2",  "OXG8OzmI6jg", "video.guidance.lesson1",  "2:16", "https://img.youtube.com/vi/OXG8OzmI6jg/maxresdefault.jpg"),
+        new("g3",  "CBW9e9wNkZ0", "video.guidance.lesson2",  "3:55", "https://img.youtube.com/vi/CBW9e9wNkZ0/maxresdefault.jpg"),
+        new("g4",  "GBgea3QUI1o", "video.guidance.lesson3",  "4:10", "https://img.youtube.com/vi/GBgea3QUI1o/maxresdefault.jpg"),
+        new("g5",  "gjymtrzh1q0", "video.guidance.lesson4",  "2:07", "https://img.youtube.com/vi/gjymtrzh1q0/maxresdefault.jpg"),
+        new("g6",  "oozifBbaTsc", "video.guidance.lesson5",  "2:22", "https://img.youtube.com/vi/oozifBbaTsc/maxresdefault.jpg"),
+        new("g7",  "vuqrI2vmJcM", "video.guidance.lesson6",  "7:00", "https://img.youtube.com/vi/vuqrI2vmJcM/maxresdefault.jpg"),
+        new("g8",  "DiiiIHmuSiA", "video.guidance.lesson7",  "3:15", "https://img.youtube.com/vi/DiiiIHmuSiA/maxresdefault.jpg"),
+        new("g9",  "TejeHcjw3Bk", "video.guidance.lesson8",  "3:28", "https://img.youtube.com/vi/TejeHcjw3Bk/maxresdefault.jpg"),
+        new("g10", "Jk7Ca4jYLgo", "video.guidance.lesson9",  "6:17", "https://img.youtube.com/vi/Jk7Ca4jYLgo/maxresdefault.jpg"),
+        new("g11", "saemRfMqHvg", "video.guidance.lesson10", "4:58", "https://img.youtube.com/vi/saemRfMqHvg/maxresdefault.jpg"),
+        new("g12", "KGYEUBbhe9o", "video.guidance.lesson11", "4:33", "https://img.youtube.com/vi/KGYEUBbhe9o/maxresdefault.jpg"),
+        new("g13", "gm6RbllTRKY", "video.guidance.lesson12", "3:40", "https://img.youtube.com/vi/gm6RbllTRKY/maxresdefault.jpg"),
+        new("g14", "hdhIkO3h6Bs", "video.guidance.lesson13", "4:45", "https://img.youtube.com/vi/hdhIkO3h6Bs/maxresdefault.jpg"),
+    };
+
     private readonly List<Series> _seriesList = new()
     {
         new("freelancer", "series.freelancer", "courses/series/freelance.jpg", "courses/series/freelance.pdf", new()
@@ -762,11 +893,32 @@ new("course.html", "course.html.desc", "HTML", "#e34c26", "Completed", "html"),
             new("fl7", "series.freelancer.p7.title", "series.freelancer.p7.content", ""),
             new("fl8", "series.freelancer.p8.title", "series.freelancer.p8.content", ""),
             new("fl9", "series.freelancer.p9.title", "series.freelancer.p9.content", ""),
-        }, "https://www.youtube.com/embed/YtKylQ7A9Ec"),
-        new("self-learning", "series.self-learning", "courses/series/self-learning.svg", "pdfs/self-learning-series.pdf", new()
+        }, "https://www.youtube.com/embed/YtKylQ7A9Ec", false, new()
+        {
+            "https://www.youtube.com/embed/videoseries?list=PLu3BfVDe4WGH-3gPe34FdlxTnEDiV79qI",
+            "https://www.youtube.com/embed/videoseries?list=PLxkIsuB4MYCdhXCwN24agEFBajMJ6eufQ",
+        }),
+        new("self-learning", "series.self-learning", "courses/series/self_learning.jpg", "courses/series/self_learning.pdf", new()
         {
             new("sl1", "series.self-learning.p1.title", "series.self-learning.p1.content", ""),
-        }, isUnderPreparation: true),
+            new("sl2", "series.self-learning.p2.title", "series.self-learning.p2.content", ""),
+            new("sl3", "series.self-learning.p3.title", "series.self-learning.p3.content", ""),
+            new("sl4", "series.self-learning.p4.title", "series.self-learning.p4.content", ""),
+            new("sl5", "series.self-learning.p5.title", "series.self-learning.p5.content", ""),
+            new("sl6", "series.self-learning.p6.title", "series.self-learning.p6.content", ""),
+            new("sl7", "series.self-learning.p7.title", "series.self-learning.p7.content", ""),
+            new("sl8", "series.self-learning.p8.title", "series.self-learning.p8.content", ""),
+            new("sl9", "series.self-learning.p9.title", "series.self-learning.p9.content", ""),
+            new("sl10", "series.self-learning.p10.title", "series.self-learning.p10.content", ""),
+            new("sl11", "series.self-learning.p11.title", "series.self-learning.p11.content", ""),
+            new("sl12", "series.self-learning.p12.title", "series.self-learning.p12.content", ""),
+            new("sl13", "series.self-learning.p13.title", "series.self-learning.p13.content", ""),
+            new("sl14", "series.self-learning.p14.title", "series.self-learning.p14.content", ""),
+        }, "https://www.youtube.com/embed/uz5Fa1t04PM", false, new()
+        {
+            "https://www.youtube.com/embed/videoseries?list=PLDN8vU_ZehsWTQbtkaFemwbfT-igr8cHa",
+            "https://www.youtube.com/embed/YPR7q7ZhRXw",
+        }),
     };
 
     // ── Series toggle methods ────────────────────────────────────────────────────
@@ -796,6 +948,13 @@ new("course.html", "course.html.desc", "HTML", "#e34c26", "Completed", "html"),
         _activePostId = id;
     }
 
+    private string? _activeYoutubeSeriesId;
+
+    private void ToggleYoutubeSources(string seriesId)
+    {
+        _activeYoutubeSeriesId = _activeYoutubeSeriesId == seriesId ? null : seriesId;
+    }
+
     // ── State ──────────────────────────────────────────────────────────────────
     private string? _playingVideoId = null;
     private string? _playingCourseVideoId = null;
@@ -803,6 +962,11 @@ new("course.html", "course.html.desc", "HTML", "#e34c26", "Completed", "html"),
     private string _currentVideoId = "";
     private bool _openCourseComments = false;
     private string _newCourseComment = "";
+
+    // ── Guidance course state ───────────────────────────────────────────────
+    private bool _guidanceCourseOpen = false;
+    private string _currentGuidanceVideoId = "";
+    private string? _playingGuidanceVideoId = null;
 
     // ── Tab state ─────────────────────────────────────────────────────────────
     private string _activeTab = "free";
@@ -995,6 +1159,38 @@ new("course.html", "course.html.desc", "HTML", "#e34c26", "Completed", "html"),
                 "document.getElementById('course-player-area')?.scrollIntoView({behavior:'smooth',block:'start'})");
         }
         catch { }
+    }
+
+    // ── Guidance course methods ──────────────────────────────────────────────
+    private async Task ToggleGuidanceCourse()
+    {
+        if (_guidanceCourseOpen)
+        {
+            _guidanceCourseOpen = false;
+            _currentGuidanceVideoId = "";
+            _playingGuidanceVideoId = null;
+        }
+        else
+        {
+            _guidanceCourseOpen = true;
+            _currentGuidanceVideoId = _guidanceVideos.FirstOrDefault()?.Id ?? "";
+            _playingGuidanceVideoId = null;
+            await Task.Delay(50);
+            await JS.InvokeVoidAsync("eval",
+                "document.getElementById('guidance-player-area')?.scrollIntoView({behavior:'smooth',block:'start'})");
+        }
+    }
+
+    private void SelectGuidanceVideo(string videoId)
+    {
+        _currentGuidanceVideoId = videoId;
+        _playingGuidanceVideoId = null;
+    }
+
+    private void PlayGuidanceVideo(string videoId)
+    {
+        _playingGuidanceVideoId = videoId;
+        _currentGuidanceVideoId = videoId;
     }
 
     // ── Storage ────────────────────────────────────────────────────────────────
@@ -1245,8 +1441,9 @@ new("course.html", "course.html.desc", "HTML", "#e34c26", "Completed", "html"),
         public string? VideoUrl { get; }
         public List<SeriesPost> Posts { get; }
         public bool IsUnderPreparation { get; }
+        public List<string> YoutubeUrls { get; }
 
-        public Series(string id, string titleKey, string coverImg, string pdfFile, List<SeriesPost> posts, string? videoUrl = null, bool isUnderPreparation = false)
+        public Series(string id, string titleKey, string coverImg, string pdfFile, List<SeriesPost> posts, string? videoUrl = null, bool isUnderPreparation = false, List<string>? youtubeUrls = null)
         {
             Id = id;
             TitleKey = titleKey;
@@ -1255,6 +1452,7 @@ new("course.html", "course.html.desc", "HTML", "#e34c26", "Completed", "html"),
             VideoUrl = videoUrl;
             Posts = posts;
             IsUnderPreparation = isUnderPreparation;
+            YoutubeUrls = youtubeUrls ?? new();
         }
     }
 
